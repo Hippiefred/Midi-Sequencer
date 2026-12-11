@@ -3,1572 +3,2154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MODAL COBALT8M // Web MIDI DIN Studio</title>
-  <!-- Tailwind CSS -->
+  <title>MIZUNO // MK3 — Kawaii Noir MIDI Sequence Launcher</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            chassis: '#0b0e14',
-            panel: '#131822',
-            panelLight: '#1a2130',
-            borderMetal: '#273142',
-            cyanGlow: '#00e5ff',
-            amberGlow: '#ff9100',
-            violetGlow: '#b388ff',
-          }
-        }
-      }
-    };
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Rubik+Bubbles&display=swap" rel="stylesheet" />
+
   <style>
-    /* Custom Studio Hardware Styling & Scrollbars */
+    /* ==========================================================================
+       JUNKO MIZUNO "KAWAII NOIR" DESIGN SYSTEM & POP-SURREALIST STYLING
+       ========================================================================== */
+    :root {
+      --bg-ink: #120815;
+      --bg-plum: #1b0c21;
+      --card-lacquer: #26122f;
+      --card-elevated: #32183d;
+      --ink-black: #09030b;
+      --pink-candy: #ff4d94;
+      --mint-poison: #4dffb8;
+      --lavender-bruise: #b87aff;
+      --peach-syrup: #ff9966;
+      --butter-melt: #ffe066;
+      --cherry-gloss: #ff2a55;
+      --cream-bone: #fff2f8;
+      --cyan-tears: #5ce1e6;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background-color: #0b0e14;
-      color: #e2e8f0;
-      user-select: none;
-      -webkit-user-select: none;
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-ink);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(255, 77, 148, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 88% 18%, rgba(77, 255, 184, 0.12) 0%, transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(184, 122, 255, 0.16) 0%, transparent 40%),
+        radial-gradient(#2c1436 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      color: var(--cream-bone);
+      font-family: 'Fredoka', sans-serif;
       overflow-x: hidden;
     }
 
-    ::-webkit-scrollbar {
+    .font-bubble {
+      font-family: 'Rubik Bubbles', cursive;
+      letter-spacing: 0.03em;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Thick Manga Ink Borders & Hard Pop-Art Shadows */
+    .ink-box {
+      background: var(--card-lacquer);
+      border: 3px solid var(--ink-black);
+      box-shadow: 5px 5px 0px var(--ink-black);
+      border-radius: 18px;
+    }
+
+    .ink-box-sm {
+      background: var(--card-elevated);
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      border-radius: 12px;
+    }
+
+    .ink-pill {
+      border: 2.5px solid var(--ink-black);
+      box-shadow: 3px 3px 0px var(--ink-black);
+      border-radius: 9999px;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.12s ease;
+    }
+
+    .ink-pill:hover {
+      filter: brightness(1.08);
+    }
+
+    .ink-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0px var(--ink-black);
+    }
+
+    .text-stroke-ink {
+      text-shadow:
+        -2px -2px 0 var(--ink-black),
+         2px -2px 0 var(--ink-black),
+        -2px  2px 0 var(--ink-black),
+         2px  2px 0 var(--ink-black),
+         0px  4px 0 var(--ink-black);
+    }
+
+    .text-stroke-sm {
+      text-shadow:
+        -1.5px -1.5px 0 var(--ink-black),
+         1.5px -1.5px 0 var(--ink-black),
+        -1.5px  1.5px 0 var(--ink-black),
+         1.5px  1.5px 0 var(--ink-black);
+    }
+
+    /* Glossy Lacquer Highlight on Top Edge */
+    .gloss-top {
+      position: relative;
+      overflow: hidden;
+    }
+    .gloss-top::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 8%;
+      right: 8%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.38), rgba(255,255,255,0.12));
+      pointer-events: none;
+    }
+
+    /* Virtual Launchpad MK3 Tactile Pads */
+    .lp-pad {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border: 2.5px solid var(--ink-black);
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.06s cubic-bezier(0.2, 0.9, 0.3, 1.4), box-shadow 0.08s ease, background-color 0.08s ease;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.25), 0 3px 0 var(--ink-black);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .lp-pad:hover {
+      transform: translateY(-1px) scale(1.03);
+      z-index: 5;
+    }
+
+    .lp-pad:active, .lp-pad.pad-pressed {
+      transform: translateY(2px) scale(0.95);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 1px 0 var(--ink-black);
+    }
+
+    /* Glossy Anime Specular Dot on each Pad */
+    .lp-pad::before {
+      content: '';
+      position: absolute;
+      top: 4px;
+      left: 5px;
       width: 6px;
-      height: 6px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-25deg);
+      pointer-events: none;
+    }
+
+    .lp-pad.pad-queued {
+      animation: padFlashQueued 0.24s infinite alternate;
+    }
+
+    .lp-pad.pad-hit {
+      transform: scale(1.08);
+      filter: brightness(1.45);
+      box-shadow: 0 0 16px currentColor, inset 0 0 10px #ffffff;
+      z-index: 6;
+    }
+
+    @keyframes padFlashQueued {
+      0% { filter: brightness(0.65); transform: scale(0.98); }
+      100% { filter: brightness(1.55); transform: scale(1.04); }
+    }
+
+    /* Round Top & Right MK3 Control Buttons */
+    .lp-ctrl-btn {
+      border: 2.5px solid var(--ink-black);
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.28), 0 2.5px 0 var(--ink-black);
+      transition: transform 0.06s ease, background-color 0.1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+
+    .lp-ctrl-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 var(--ink-black);
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #0b0e14;
+      background: #140818;
     }
     ::-webkit-scrollbar-thumb {
-      background: #273142;
-      border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #00e5ff;
+      background: #ff4d94;
+      border-radius: 999px;
+      border: 2px solid #09030b;
     }
 
-    /* Hardware Brushed Panel Effect */
-    .hw-panel {
-      background: linear-gradient(180deg, #161c28 0%, #111620 100%);
-      border: 1px solid #263042;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    /* Select inputs styled in Kawaii Noir */
+    select.kawaii-select {
+      appearance: none;
+      background-color: #170a1d;
+      color: #fff2f8;
+      border: 2px solid #09030b;
       border-radius: 10px;
+      padding: 4px 24px 4px 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23ff4d94' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      cursor: pointer;
+    }
+    select.kawaii-select:focus {
+      outline: 2px solid #4dffb8;
     }
 
-    .hw-subpanel {
-      background: rgba(11, 14, 20, 0.65);
-      border: 1px solid #1e2636;
-      border-radius: 8px;
+    /* Floating decorative animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(2deg); }
     }
-
-    /* Rotary Knob Cursor & Interaction */
-    .knob-control {
-      cursor: ns-resize;
-      touch-action: none;
-    }
-    .knob-control:hover .knob-cap {
-      border-color: #475569;
-    }
-
-    /* Glowing LEDs */
-    .led-off {
-      background-color: #1e293b;
-      box-shadow: inset 0 1px 2px rgba(0,0,0,0.8);
-    }
-    .led-cyan {
-      background-color: #00e5ff;
-      box-shadow: 0 0 8px #00e5ff, 0 0 14px rgba(0, 229, 255, 0.5);
-    }
-    .led-amber {
-      background-color: #ff9100;
-      box-shadow: 0 0 8px #ff9100, 0 0 14px rgba(255, 145, 0, 0.5);
-    }
-
-    /* Joystick Pad */
-    .joystick-arena {
-      background: radial-gradient(circle at center, #182030 0%, #0b0e14 75%);
-      border: 1px solid #273142;
-      touch-action: none;
-      cursor: crosshair;
-    }
-
-    /* Piano Keys */
-    .piano-white {
-      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
-      border: 1px solid #475569;
-      border-radius: 0 0 5px 5px;
-      transition: background 0.05s;
-    }
-    .piano-white:active, .piano-white.active {
-      background: #00e5ff;
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
-    }
-    .piano-black {
-      background: linear-gradient(180deg, #1e293b 0%, #090d14 100%);
-      border: 1px solid #000;
-      border-radius: 0 0 4px 4px;
-      z-index: 10;
-      transition: background 0.05s;
-    }
-    .piano-black:active, .piano-black.active {
-      background: #ff9100;
-      box-shadow: 0 0 12px rgba(255, 145, 0, 0.7);
+    .float-motif {
+      animation: floatSlow 4.5s ease-in-out infinite;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col font-sans text-sm">
+<body class="p-2 sm:p-4 md:p-6">
 
-  <!-- TOP HARDWARE HEADER BAR -->
-  <header class="sticky top-0 z-40 bg-[#0d1118]/95 backdrop-blur border-b border-borderMetal px-3 py-2.5 shadow-lg">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
-      
-      <!-- Brand Logo & Hardware Badge -->
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-cyanGlow/20 to-amberGlow/20 border border-cyanGlow/40 flex items-center justify-center shadow-inner">
-          <span class="font-mono font-bold text-cyanGlow text-base tracking-tighter">C8</span>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold tracking-wider text-white text-sm sm:text-base">MODAL <span class="text-cyanGlow">COBALT8M</span></h1>
-            <span class="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-amberGlow/15 text-amberGlow border border-amberGlow/30">5-PIN DIN STUDIO</span>
-          </div>
-          <p class="text-[11px] text-slate-400 hidden sm:block">Web MIDI CC Controller &amp; Patch Librarian</p>
-        </div>
-      </div>
-
-      <!-- MIDI Port Routing & Channel Bar -->
-      <div class="flex flex-wrap items-center gap-2 bg-chassis/90 border border-borderMetal rounded-lg px-2.5 py-1.5">
-        <!-- TX / RX LEDs -->
-        <div class="flex items-center gap-2 pr-2 border-r border-borderMetal">
-          <div class="flex items-center gap-1" title="MIDI Out Activity (TX)">
-            <span id="led-tx" class="w-2.5 h-2.5 rounded-full led-off transition-all duration-75"></span>
-            <span class="text-[10px] font-mono text-slate-400">TX</span>
-          </div>
-          <div class="flex items-center gap-1" title="MIDI In Activity (RX)">
-            <span id="led-rx" class="w-2.5 h-2.5 rounded-full led-off transition-all duration-75"></span>
-            <span class="text-[10px] font-mono text-slate-400">RX</span>
-          </div>
-        </div>
-
-        <!-- MIDI Output Select -->
-        <div class="flex items-center gap-1.5">
-          <label for="midi-out-select" class="text-[10px] font-mono uppercase text-cyanGlow">OUT:</label>
-          <select id="midi-out-select" class="bg-panel border border-borderMetal text-slate-200 text-xs rounded px-2 py-1 focus:outline-none focus:border-cyanGlow max-w-[150px] sm:max-w-[190px]">
-            <option value="">-- Scanning MIDI --</option>
-          </select>
-        </div>
-
-        <!-- MIDI Input Select (Two-way DIN sync) -->
-        <div class="flex items-center gap-1.5">
-          <label for="midi-in-select" class="text-[10px] font-mono uppercase text-amberGlow">IN:</label>
-          <select id="midi-in-select" class="bg-panel border border-borderMetal text-slate-200 text-xs rounded px-2 py-1 focus:outline-none focus:border-amberGlow max-w-[150px] sm:max-w-[190px]">
-            <option value="">-- None (1-Way) --</option>
-          </select>
-        </div>
-
-        <!-- MIDI Channel -->
-        <div class="flex items-center gap-1.5 pl-1 border-l border-borderMetal">
-          <label for="midi-channel" class="text-[10px] font-mono uppercase text-slate-400">CH:</label>
-          <select id="midi-channel" class="bg-panel border border-borderMetal text-white font-mono text-xs rounded px-1.5 py-1 focus:outline-none focus:border-cyanGlow">
-            <!-- Populated 1-16 by JS -->
-          </select>
-        </div>
-
-        <!-- Rescan Button -->
-        <button id="btn-rescan-midi" title="Rescan Web MIDI Ports" class="p-1.5 rounded bg-panel hover:bg-panelLight border border-borderMetal text-slate-300 hover:text-cyanGlow transition">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-        </button>
-      </div>
-
-      <!-- Live MIDI Monitor Ticker -->
-      <div class="hidden xl:flex items-center gap-2 bg-black/60 border border-borderMetal rounded-lg px-3 py-1.5 font-mono text-xs min-w-[230px]">
-        <span class="text-[10px] text-slate-500 uppercase">MSG:</span>
-        <span id="midi-monitor-text" class="text-cyanGlow truncate">READY // 5-PIN DIN</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- PATCH MANAGEMENT & QUICK ACTIONS TOOLBAR -->
-  <div class="bg-panel/80 border-b border-borderMetal px-3 py-2">
-    <div class="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
-      
-      <!-- Navigation Tabs -->
-      <nav class="flex items-center gap-1 bg-chassis p-1 rounded-lg border border-borderMetal" role="tablist">
-        <button data-tab="synth" class="tab-btn active px-3 py-1.5 rounded-md text-xs font-semibold transition bg-cyanGlow/20 text-cyanGlow border border-cyanGlow/40">
-          1. SYNTH &amp; ENVELOPES
-        </button>
-        <button data-tab="modfx" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition text-slate-400 hover:text-white border border-transparent">
-          2. MOD MATRIX &amp; FX
-        </button>
-        <button data-tab="arpperf" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition text-slate-400 hover:text-white border border-transparent">
-          3. ARP / SEQ &amp; JOYSTICK
-        </button>
-      </nav>
-
-      <!-- Patch Librarian & Sound Design Tools -->
-      <div class="flex flex-wrap items-center gap-1.5">
-        <select id="patch-preset-select" class="bg-chassis border border-borderMetal text-xs text-slate-200 rounded-md px-2.5 py-1.5 focus:outline-none focus:border-cyanGlow">
-          <option value="">-- Saved Patches --</option>
-        </select>
-
-        <button id="btn-save-patch" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-200 transition">
-          Save
-        </button>
-        <button id="btn-export-json" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-200 transition" title="Download Patch as JSON">
-          Export
-        </button>
-        <label class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-200 transition cursor-pointer" title="Load Patch JSON">
-          Import
-          <input type="file" id="input-import-json" accept=".json" class="hidden" />
-        </label>
-
-        <div class="h-4 w-[1px] bg-borderMetal mx-0.5"></div>
-
-        <!-- Send Full Patch Dump (5ms DIN-safe burst) -->
-        <button id="btn-send-dump" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-cyanGlow/15 hover:bg-cyanGlow/25 border border-cyanGlow/50 text-cyanGlow transition flex items-center gap-1.5" title="Send all current CC values over 5-pin DIN with 5ms pacing">
-          <span>⚡ Sync All CCs</span>
-        </button>
-
-        <!-- Alien Mutate Button -->
-        <button id="btn-alien-mutate" class="px-3 py-1.5 rounded-md text-xs font-semibold bg-amberGlow/15 hover:bg-amberGlow/25 border border-amberGlow/50 text-amberGlow transition flex items-center gap-1.5" title="Randomize synthesis parameters for extraterrestrial sounds">
-          <span>👽 Alien Mutate</span>
-        </button>
-
-        <!-- Init Patch -->
-        <button id="btn-init-patch" class="px-2.5 py-1.5 rounded-md text-xs font-medium bg-chassis hover:bg-slate-800 border border-borderMetal text-slate-400 hover:text-white transition">
-          Init
-        </button>
-
-        <!-- MIDI Panic -->
-        <button id="btn-panic" class="px-2.5 py-1.5 rounded-md text-xs font-bold bg-rose-950/60 hover:bg-rose-900/70 border border-rose-700/60 text-rose-300 transition" title="Send CC 123 All Notes Off & CC 120 All Sound Off">
-          PANIC
-        </button>
-      </div>
-    </div>
+  <!-- ========================================================================
+       FLOATING POP-SURREALIST DECORATIVE MOTIFS (JUNKO MIZUNO INSPIRED)
+       ======================================================================== -->
+  <div class="fixed top-2 left-2 pointer-events-none opacity-30 hidden xl:block float-motif z-0">
+    <!-- Kawaii Gothic Skull with Pink Bow SVG -->
+    <svg width="110" height="110" viewBox="0 0 120 120" fill="none">
+      <path d="M35 55 C20 35, 10 55, 30 68 Z" fill="#ff4d94" stroke="#09030b" stroke-width="4"/>
+      <path d="M85 55 C100 35, 110 55, 90 68 Z" fill="#ff4d94" stroke="#09030b" stroke-width="4"/>
+      <circle cx="60" cy="64" r="32" fill="#fff2f8" stroke="#09030b" stroke-width="4.5"/>
+      <rect x="44" y="84" width="32" height="18" rx="8" fill="#fff2f8" stroke="#09030b" stroke-width="4.5"/>
+      <!-- Big Glossy Eyes -->
+      <ellipse cx="47" cy="64" rx="9" ry="11" fill="#09030b"/>
+      <circle cx="44" cy="60" r="3.5" fill="#ffffff"/>
+      <circle cx="50" cy="68" r="1.8" fill="#ff4d94"/>
+      <ellipse cx="73" cy="64" rx="9" ry="11" fill="#09030b"/>
+      <circle cx="70" cy="60" r="3.5" fill="#ffffff"/>
+      <circle cx="76" cy="68" r="1.8" fill="#ff4d94"/>
+      <!-- Heart Nose & Stitches -->
+      <path d="M60 76 L56 72 A3 3 0 0 1 60 70 A3 3 0 0 1 64 72 Z" fill="#ff2a55"/>
+      <line x1="52" y1="90" x2="52" y2="99" stroke="#09030b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="60" y1="90" x2="60" y2="99" stroke="#09030b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="68" y1="90" x2="68" y2="99" stroke="#09030b" stroke-width="3" stroke-linecap="round"/>
+      <!-- Bow Center -->
+      <circle cx="60" cy="34" r="9" fill="#4dffb8" stroke="#09030b" stroke-width="4"/>
+    </svg>
   </div>
 
-  <!-- TOAST / STATUS NOTIFICATION BANNER -->
-  <div id="toast-container" class="fixed bottom-24 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+  <!-- ========================================================================
+       MAIN APPLICATION CONTAINER
+       ======================================================================== -->
+  <div class="relative z-10 max-w-[1440px] mx-auto flex flex-col gap-4">
 
-  <!-- MAIN STUDIO WORKSPACE -->
-  <main class="flex-1 max-w-[1600px] w-full mx-auto p-3 sm:p-4 space-y-4">
+    <!-- TOP HEADER: TITLE, EMBLEM, MIDI HARDWARE CONNECTION & MASTER TRANSPORT -->
+    <header class="ink-box p-3 sm:p-4 relative overflow-hidden">
+      <!-- Dripping Candy Top Border SVG -->
+      <svg class="absolute top-0 left-0 w-full h-5 pointer-events-none" viewBox="0 0 1200 28" preserveAspectRatio="none">
+        <path d="M0,0 L1200,0 L1200,10 C1160,10 1155,24 1135,24 C1115,24 1110,8 1070,8 C1020,8 1015,26 990,26 C965,26 960,9 910,9 C860,9 850,22 830,22 C810,22 800,7 750,7 C700,7 690,25 665,25 C640,25 630,9 580,9 C520,9 510,23 485,23 C460,23 450,8 390,8 C330,8 320,26 295,26 C270,26 260,10 200,10 C140,10 130,22 105,22 C80,22 70,8 0,8 Z" fill="#ff4d94" stroke="#09030b" stroke-width="2.5"/>
+      </svg>
 
-    <!-- ===================================================================== -->
-    <!-- TAB 1: MAIN SYNTH, FILTER, ENVELOPES & LFOs                           -->
-    <!-- ===================================================================== -->
-    <section id="tab-synth" class="tab-content space-y-4">
-      
-      <!-- Top Row: Oscillators 1 & 2 + Voice + Filter -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        
-        <!-- OSCILLATORS & VOICE (8 cols on lg) -->
-        <div class="lg:col-span-8 hw-panel p-4 flex flex-col justify-between gap-4">
-          <div class="flex items-center justify-between border-b border-borderMetal pb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
-              <h2 class="text-xs font-bold uppercase tracking-widest text-cyanGlow">1. Oscillators &amp; Voice Architecture</h2>
-            </div>
-            <span class="text-[11px] font-mono text-slate-400">2x 4-Oscillator Groups // 34 Algorithms</span>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-            <!-- OSC 1 Group -->
-            <div class="hw-subpanel p-3 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white tracking-wide">OSC GROUP 1</span>
-                <span class="text-[10px] font-mono text-cyanGlow">CC 62 / 16 / 19</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 place-items-center" id="group-osc1"></div>
-              <div class="grid grid-cols-2 gap-2 place-items-center pt-1 border-t border-borderMetal/60" id="group-osc1-tune"></div>
-            </div>
-
-            <!-- OSC 2 Group -->
-            <div class="hw-subpanel p-3 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white tracking-wide">OSC GROUP 2</span>
-                <span class="text-[10px] font-mono text-amberGlow">CC 63 / 17 / 20</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 place-items-center" id="group-osc2"></div>
-              <div class="grid grid-cols-2 gap-2 place-items-center pt-1 border-t border-borderMetal/60" id="group-osc2-tune"></div>
-            </div>
-
-            <!-- MIX & VOICE Group -->
-            <div class="hw-subpanel p-3 space-y-3">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white tracking-wide">MIX &amp; VOICE</span>
-                <span class="text-[10px] font-mono text-slate-400">CC 18 / 9 / 5</span>
-              </div>
-              <div class="grid grid-cols-3 gap-2 place-items-center" id="group-voice-top"></div>
-              <div class="grid grid-cols-3 gap-2 place-items-center pt-1 border-t border-borderMetal/60" id="group-voice-bottom"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MORPHABLE 4-POLE LADDER FILTER (4 cols on lg) -->
-        <div class="lg:col-span-4 hw-panel p-4 flex flex-col justify-between gap-3">
-          <div class="flex items-center justify-between border-b border-borderMetal pb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amberGlow"></span>
-              <h2 class="text-xs font-bold uppercase tracking-widest text-amberGlow">2. Morphable Filter</h2>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400">CC 34 / 35 / 33 / 42</span>
-          </div>
-
-          <!-- Live Filter Curve Visualizer SVG -->
-          <div class="bg-chassis border border-borderMetal rounded-lg p-2 relative overflow-hidden h-24 flex items-center justify-center">
-            <svg id="filter-visualizer" viewBox="0 0 260 80" class="w-full h-full">
-              <defs>
-                <linearGradient id="filterGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.35" />
-                  <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.0" />
-                </linearGradient>
-              </defs>
-              <!-- Grid lines -->
-              <line x1="0" y1="20" x2="260" y2="20" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="0" y1="40" x2="260" y2="40" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-              <line x1="0" y1="60" x2="260" y2="60" stroke="#1e293b" stroke-width="1" stroke-dasharray="3 3"/>
-              <path id="filter-fill" d="" fill="url(#filterGrad)" />
-              <path id="filter-curve" d="" fill="none" stroke="#00e5ff" stroke-width="2.5" stroke-linecap="round" />
+      <div class="pt-3 flex flex-col lg:flex-row items-center justify-between gap-4">
+        <!-- Brand Emblem & Glossy Anime Eye Mascot -->
+        <div class="flex items-center gap-3">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[#ffe066] border-[3px] border-[#09030b] shadow-[4px_4px_0px_#09030b] flex items-center justify-center shrink-0">
+            <!-- Signature Junko Mizuno Multi-Highlight Glossy Eye SVG -->
+            <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
+              <path d="M6 34 C16 14, 48 14, 58 34 C48 52, 16 52, 6 34 Z" fill="#fff2f8" stroke="#09030b" stroke-width="4"/>
+              <circle cx="32" cy="34" r="14" fill="#b87aff" stroke="#09030b" stroke-width="3.5"/>
+              <circle cx="32" cy="34" r="8" fill="#09030b"/>
+              <circle cx="26" cy="28" r="4.5" fill="#ffffff"/>
+              <circle cx="37" cy="38" r="2.5" fill="#4dffb8"/>
+              <circle cx="25" cy="38" r="1.8" fill="#ff4d94"/>
+              <!-- Eyelashes -->
+              <path d="M12 24 L6 17 M22 18 L19 10 M32 16 L32 8 M42 18 L45 10 M52 24 L58 17" stroke="#09030b" stroke-width="3.5" stroke-linecap="round"/>
             </svg>
-            <span id="filter-mode-readout" class="absolute top-1.5 right-2 text-[10px] font-mono text-cyanGlow bg-panel/90 px-1.5 py-0.5 rounded border border-borderMetal">LP → BP → HP</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-bubble text-2xl sm:text-3xl text-[#ff4d94] text-stroke-ink leading-none">
+                MIZUNO // MK3
+              </h1>
+              <span class="px-2.5 py-0.5 text-xs font-mono-tech font-extrabold bg-[#4dffb8] text-[#09030b] border-2 border-[#09030b] rounded-full shadow-[2px_2px_0px_#09030b]">
+                LAUNCHPAD MINI MK3
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-[#e4c6f0] font-medium mt-1">
+              8-Track Kawaii-Noir Clip Sequencer &bull; Per-Row MIDI Target Router &bull; SysEx RGB Pad Matrix
+            </p>
+          </div>
+        </div>
+
+        <!-- Hardware MIDI Connection & Programmer Mode Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-2 bg-[#17091d] p-2.5 rounded-2xl border-[2.5px] border-[#09030b]">
+          <div class="flex items-center gap-1.5">
+            <span id="midiStatusDot" class="w-3.5 h-3.5 rounded-full bg-[#ff2a55] border-2 border-[#09030b] inline-block"></span>
+            <span id="midiStatusText" class="text-xs font-mono-tech font-bold text-[#ffe066]">NO MIDI</span>
           </div>
 
-          <!-- Filter Knobs -->
-          <div class="grid grid-cols-4 gap-2 place-items-center" id="group-filter"></div>
+          <select id="lpInSelect" class="kawaii-select max-w-[155px]" title="Launchpad Mini MK3 MIDI Input Port">
+            <option value="">LP MK3 In: Auto</option>
+          </select>
+
+          <select id="lpOutSelect" class="kawaii-select max-w-[155px]" title="Launchpad Mini MK3 MIDI Output (Use DAW/MIDI Out port for SysEx LEDs)">
+            <option value="">LP MK3 Out: Auto</option>
+          </select>
+
+          <button id="btnProgrammerMode" class="ink-pill gloss-top px-3 py-1.5 bg-[#b87aff] text-[#09030b] text-xs font-extrabold flex items-center gap-1" title="Send SysEx Programmer Mode Command (F0 00 20 29 02 0D 0E 01 F7)">
+            <span>⚡ PROG MODE</span>
+          </button>
+
+          <button id="btnRescanMidi" class="ink-pill gloss-top px-2.5 py-1.5 bg-[#ffe066] text-[#09030b] text-xs font-extrabold" title="Rescan Web MIDI Devices">
+            ↻
+          </button>
+        </div>
+
+        <!-- Master Transport, BPM, Quantization & Panic -->
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="btnPlayToggle" class="ink-pill gloss-top px-4 py-2 bg-[#4dffb8] text-[#09030b] text-sm font-extrabold flex items-center gap-1.5">
+            <span id="playIcon">▶</span>
+            <span id="playLabel">PLAY</span>
+          </button>
+
+          <button id="btnStopAll" class="ink-pill gloss-top px-3.5 py-2 bg-[#ff2a55] text-white text-sm font-extrabold" title="Stop All Clips & Send All Notes Off (CC 98)">
+            ■ PANIC
+          </button>
+
+          <!-- BPM Control -->
+          <div class="ink-box-sm px-2.5 py-1 flex items-center gap-1.5 bg-[#1b0c21]">
+            <button id="btnBpmDown" class="w-6 h-6 rounded-full bg-[#ff4d94] text-[#09030b] font-extrabold border-2 border-[#09030b] text-xs leading-none">-</button>
+            <div class="text-center min-w-[54px]">
+              <div id="bpmDisplay" class="font-mono-tech font-extrabold text-sm text-[#ffe066] leading-none">124</div>
+              <div class="text-[9px] font-mono-tech text-[#b87aff] font-bold">BPM</div>
+            </div>
+            <button id="btnBpmUp" class="w-6 h-6 rounded-full bg-[#4dffb8] text-[#09030b] font-extrabold border-2 border-[#09030b] text-xs leading-none">+</button>
+          </div>
+
+          <!-- Launch Quantization -->
+          <div class="ink-box-sm px-2.5 py-1.5 flex items-center gap-1.5 bg-[#1b0c21]">
+            <span class="text-[10px] font-mono-tech font-bold text-[#ff9966]">LAUNCH:</span>
+            <select id="quantizeSelect" class="kawaii-select !py-0.5 !text-[11px]">
+              <option value="4">1 BAR</option>
+              <option value="1">1 BEAT</option>
+              <option value="0">INSTANT</option>
+            </select>
+          </div>
+
+          <!-- MIDI Clock Out Toggle -->
+          <button id="btnMidiClock" class="ink-pill px-2.5 py-1.5 bg-[#32183d] text-[#e4c6f0] text-[11px] font-mono-tech font-bold" title="Send MIDI Clock (0xF8) to Synth Outputs">
+            CLK: OFF
+          </button>
         </div>
       </div>
+    </header>
 
-      <!-- Middle Row: Envelopes (FEG, AEG, MEG, All EGs) -->
-      <div class="hw-panel p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between border-b border-borderMetal pb-2 gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
-            <h2 class="text-xs font-bold uppercase tracking-widest text-cyanGlow">3. Envelope Generators (FEG / AEG / MEG &amp; Global)</h2>
-          </div>
-          <!-- Live Envelope Shape Visualizer -->
-          <div class="flex items-center gap-3">
-            <span class="text-[11px] font-mono text-slate-400">Active EG Preview: <strong id="active-eg-label" class="text-cyanGlow">FEG</strong></span>
-            <div class="w-40 h-9 bg-chassis border border-borderMetal rounded px-1 py-0.5">
-              <svg id="eg-visualizer" viewBox="0 0 160 32" class="w-full h-full">
-                <path id="eg-curve" d="M 4 28 L 30 4 L 70 16 L 120 16 L 154 28" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-          <!-- Filter EG -->
-          <div class="hw-subpanel p-3 space-y-2" data-eg-preview="FEG">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-cyanGlow">FILTER EG (FEG)</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 22–25, 32, 81</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 place-items-center" id="group-feg"></div>
-          </div>
-
-          <!-- Amp EG -->
-          <div class="hw-subpanel p-3 space-y-2" data-eg-preview="AEG">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amberGlow">AMP EG (AEG)</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 26–29, 51, 80</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 place-items-center" id="group-aeg"></div>
-          </div>
-
-          <!-- Mod EG -->
-          <div class="hw-subpanel p-3 space-y-2" data-eg-preview="MEG">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-violetGlow">MOD EG (MEG)</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 43–46, 49, 82</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 place-items-center" id="group-meg"></div>
-          </div>
-
-          <!-- Global All EGs -->
-          <div class="hw-subpanel p-3 space-y-2 border-cyanGlow/25">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-white">ALL EGs MACRO</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 84–87</span>
-            </div>
-            <p class="text-[10px] text-slate-400 leading-tight">Simultaneously offsets Attack, Decay, Sustain &amp; Release across FEG, AEG &amp; MEG.</p>
-            <div class="grid grid-cols-2 gap-2 place-items-center pt-1" id="group-all-eg"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom Row: LFOs 1, 2 & 3 -->
-      <div class="hw-panel p-4 space-y-3">
-        <div class="flex items-center justify-between border-b border-borderMetal pb-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amberGlow"></span>
-            <h2 class="text-xs font-bold uppercase tracking-widest text-amberGlow">4. Low Frequency Oscillators (LFO 1 Global, LFO 2 &amp; LFO 3 Poly)</h2>
-          </div>
-          <span class="text-[11px] font-mono text-slate-400">Sine / Tri / Saw / Square / S&amp;H</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <!-- LFO 1 -->
-          <div class="hw-subpanel p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-cyanGlow">LFO 1 (GLOBAL)</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 36, 37, 39, 52, 56</span>
-            </div>
-            <div class="grid grid-cols-5 gap-1.5 place-items-center" id="group-lfo1"></div>
-          </div>
-
-          <!-- LFO 2 -->
-          <div class="hw-subpanel p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-amberGlow">LFO 2 (POLY)</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 47, 48, 50, 54, 57</span>
-            </div>
-            <div class="grid grid-cols-5 gap-1.5 place-items-center" id="group-lfo2"></div>
-          </div>
-
-          <!-- LFO 3 -->
-          <div class="hw-subpanel p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-violetGlow">LFO 3 (POLY)</span>
-              <span class="text-[10px] font-mono text-slate-400">CC 3, 13, 21</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2 place-items-center" id="group-lfo3"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 2: MODULATION MATRIX (SLOTS 1-8) & FX / GAIN                      -->
-    <!-- ===================================================================== -->
-    <section id="tab-modfx" class="tab-content hidden space-y-4">
-      
-      <!-- FX, Audio In & Gain Section -->
-      <div class="hw-panel p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between border-b border-borderMetal pb-2 gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
-            <h2 class="text-xs font-bold uppercase tracking-widest text-cyanGlow">5. Stereo FX Engine, External Audio In &amp; Gain</h2>
-          </div>
-          <span class="text-[11px] font-mono text-slate-400">Tip: Route Mod Matrix Slots to FX1–3 Params A–F for live FX tweaks</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3 place-items-center" id="group-fx-audio"></div>
-      </div>
-
-      <!-- 8-Slot Modulation Matrix -->
-      <div class="hw-panel p-4 space-y-3">
-        <div class="flex flex-wrap items-center justify-between border-b border-borderMetal pb-2 gap-2">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-amberGlow"></span>
-            <h2 class="text-xs font-bold uppercase tracking-widest text-amberGlow">7. 8-Slot Modulation Matrix (Source → Destination → Depth)</h2>
-          </div>
-          <span class="text-[11px] font-mono text-slate-400">Sources: CC 100–107 // Destinations: CC 108–115 // Depths: CC 88–95</span>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="mod-matrix-grid">
-          <!-- 8 Mod Slots injected via JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 3: ARPEGGIATOR, SEQUENCER & PERFORMANCE / JOYSTICK                -->
-    <!-- ===================================================================== -->
-    <section id="tab-arpperf" class="tab-content hidden space-y-4">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        
-        <!-- Arpeggiator & Sequencer (7 cols) -->
-        <div class="lg:col-span-7 hw-panel p-4 space-y-4">
-          <div class="flex items-center justify-between border-b border-borderMetal pb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-cyanGlow"></span>
-              <h2 class="text-xs font-bold uppercase tracking-widest text-cyanGlow">6. Arpeggiator &amp; Real-Time / Step Sequencer</h2>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400">CC 53, 58–61, 67–72, 78, 79</span>
-          </div>
-
-          <!-- Arpeggiator Subpanel -->
-          <div class="hw-subpanel p-3 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-cyanGlow">ARPEGGIATOR</span>
-              <button id="btn-arp-toggle" class="px-2.5 py-1 rounded text-[11px] font-mono font-bold bg-chassis border border-borderMetal text-slate-300 hover:border-cyanGlow transition">
-                ARP STATUS (CC 58)
-              </button>
-            </div>
-            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 place-items-center" id="group-arp"></div>
-          </div>
-
-          <!-- Sequencer Subpanel -->
-          <div class="hw-subpanel p-3 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-bold text-amberGlow">SEQUENCER CONTROLS</span>
-              <!-- Quick Transport / Action Triggers -->
-              <div class="flex flex-wrap gap-1.5">
-                <button data-cc="72" data-val="127" class="seq-trigger-btn px-2 py-1 rounded text-[11px] font-mono bg-rose-950/60 hover:bg-rose-800/70 border border-rose-700/60 text-rose-200">● REC (72)</button>
-                <button data-cc="68" data-val="127" class="seq-trigger-btn px-2 py-1 rounded text-[11px] font-mono bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-200">MUTE (68)</button>
-                <button data-cc="70" data-val="127" class="seq-trigger-btn px-2 py-1 rounded text-[11px] font-mono bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-200">HOLD (70)</button>
-                <button data-cc="71" data-val="127" class="seq-trigger-btn px-2 py-1 rounded text-[11px] font-mono bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-200">LOOP (71)</button>
-                <button data-cc="69" data-val="127" class="seq-trigger-btn px-2 py-1 rounded text-[11px] font-mono bg-amberGlow/20 hover:bg-amberGlow/30 border border-amberGlow/50 text-amberGlow">CLEAR (69)</button>
-              </div>
-            </div>
-            <div class="grid grid-cols-3 sm:grid-cols-7 gap-2 place-items-center" id="group-seq"></div>
-          </div>
-        </div>
-
-        <!-- Performance, X/Y Joystick & System Messages (5 cols) -->
-        <div class="lg:col-span-5 hw-panel p-4 space-y-4">
-          <div class="flex items-center justify-between border-b border-borderMetal pb-2">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-amberGlow"></span>
-              <h2 class="text-xs font-bold uppercase tracking-widest text-amberGlow">8. X/Y Joystick, Pedals &amp; System</h2>
-            </div>
-            <span class="text-[10px] font-mono text-slate-400">CC 1, 116, 117, 118</span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-            <!-- Virtual X/Y Joystick -->
-            <div class="flex flex-col items-center gap-2">
-              <div id="joystick-pad" class="joystick-arena w-44 h-44 rounded-xl relative flex items-center justify-center shadow-inner">
-                <!-- Crosshairs -->
-                <div class="absolute inset-x-0 h-[1px] bg-borderMetal pointer-events-none"></div>
-                <div class="absolute inset-y-0 w-[1px] bg-borderMetal pointer-events-none"></div>
-                <span class="absolute top-1.5 text-[9px] font-mono text-cyanGlow pointer-events-none">Y+ (CC 1)</span>
-                <span class="absolute bottom-1.5 text-[9px] font-mono text-slate-400 pointer-events-none">Y- (CC 118)</span>
-                <span class="absolute left-1.5 text-[9px] font-mono text-slate-400 pointer-events-none">X- (117)</span>
-                <span class="absolute right-1.5 text-[9px] font-mono text-amberGlow pointer-events-none">X+ (116)</span>
-                <!-- Puck -->
-                <div id="joystick-puck" class="w-7 h-7 rounded-full bg-gradient-to-br from-cyanGlow to-blue-600 border-2 border-white shadow-[0_0_15px_rgba(0,229,255,0.8)] absolute pointer-events-none" style="left: calc(50% - 14px); top: calc(50% - 14px);"></div>
-              </div>
-              <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer">
-                <input type="checkbox" id="joystick-spring" checked class="accent-cyanGlow rounded" />
-                <span>Spring-return to center</span>
-              </label>
-            </div>
-
-            <!-- Pedals, Bank Change & System Buttons -->
-            <div class="space-y-3">
-              <div class="grid grid-cols-3 gap-2 place-items-center" id="group-perf-knobs"></div>
-              
-              <div class="hw-subpanel p-2.5 space-y-2">
-                <span class="text-[10px] font-mono uppercase text-slate-400 block">System &amp; MIDI Mode Commands</span>
-                <div class="grid grid-cols-2 gap-1.5">
-                  <button data-sys-cc="125" class="sys-cc-btn px-2 py-1.5 rounded text-[11px] font-mono bg-panelLight hover:bg-cyanGlow/20 border border-borderMetal hover:border-cyanGlow text-cyanGlow transition">Omni On (125)</button>
-                  <button data-sys-cc="124" class="sys-cc-btn px-2 py-1.5 rounded text-[11px] font-mono bg-panelLight hover:bg-slate-700 border border-borderMetal text-slate-300 transition">Omni Off (124)</button>
-                  <button data-sys-cc="121" class="sys-cc-btn px-2 py-1.5 rounded text-[11px] font-mono bg-panelLight hover:bg-amberGlow/20 border border-borderMetal hover:border-amberGlow text-amberGlow transition">Reset CCs (121)</button>
-                  <button data-sys-cc="120" class="sys-cc-btn px-2 py-1.5 rounded text-[11px] font-mono bg-rose-950/60 hover:bg-rose-800/70 border border-rose-700/60 text-rose-200 transition">Sound Off (120)</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
-
-  <!-- BOTTOM AUDITION KEYBOARD BAR (ALWAYS ACCESSIBLE) -->
-  <footer class="bg-[#0d1118] border-t border-borderMetal px-3 py-2.5 mt-auto">
-    <div class="max-w-[1600px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-      
-      <!-- Octave & Velocity Controls -->
-      <div class="flex items-center gap-3">
-        <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Audition Keys</span>
-        <div class="flex items-center gap-1 bg-chassis border border-borderMetal rounded-md p-1">
-          <button id="btn-oct-down" class="px-2 py-0.5 text-xs font-mono bg-panel hover:bg-panelLight rounded text-slate-300">- Oct</button>
-          <span id="kbd-octave-display" class="px-2 text-xs font-mono text-cyanGlow font-bold">C3</span>
-          <button id="btn-oct-up" class="px-2 py-0.5 text-xs font-mono bg-panel hover:bg-panelLight rounded text-slate-300">+ Oct</button>
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-[10px] font-mono text-slate-400">VEL:</span>
-          <input type="range" id="kbd-velocity" min="1" max="127" value="100" class="w-20 accent-cyanGlow cursor-pointer" />
-          <span id="kbd-vel-val" class="text-[11px] font-mono text-slate-300 w-6">100</span>
-        </div>
-      </div>
-
-      <!-- Interactive 2-Octave Mini Keyboard -->
-      <div id="mini-keyboard" class="relative h-14 w-full sm:w-[540px] flex select-none">
-        <!-- Keys generated by JS -->
-      </div>
-
-      <!-- Sustain Pedal Hold Button -->
+    <!-- STATUS BANNER / TOAST MESSAGE BAR -->
+    <div id="statusToast" class="ink-box-sm px-4 py-2 bg-[#1b0c21] flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech">
       <div class="flex items-center gap-2">
-        <button id="btn-sustain-hold" class="px-3 py-2 rounded-lg text-xs font-mono font-semibold bg-panel border border-borderMetal text-slate-300 hover:border-amberGlow transition">
-          SUSTAIN (CC 64): OFF
+        <span class="px-2 py-0.5 rounded bg-[#ff4d94] text-[#09030b] font-extrabold">SYSEX ENGINE</span>
+        <span id="toastMessage" class="text-[#fff2f8]">Ready! Click any pad on your Launchpad Mini MK3 or on screen to launch synth sequences.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <!-- Beat / Bar LED Meter -->
+        <div class="flex items-center gap-1.5">
+          <span class="text-[#b87aff] font-bold">BEAT:</span>
+          <span id="beatLed0" class="w-3 h-3 rounded-full border-2 border-[#09030b] bg-[#32183d]"></span>
+          <span id="beatLed1" class="w-3 h-3 rounded-full border-2 border-[#09030b] bg-[#32183d]"></span>
+          <span id="beatLed2" class="w-3 h-3 rounded-full border-2 border-[#09030b] bg-[#32183d]"></span>
+          <span id="beatLed3" class="w-3 h-3 rounded-full border-2 border-[#09030b] bg-[#32183d]"></span>
+        </div>
+        <button id="btnViewMode" class="ink-pill px-3 py-1 bg-[#ffe066] text-[#09030b] font-extrabold text-xs">
+          MODE: 8×8 CLIP MATRIX
         </button>
       </div>
-
     </div>
-  </footer>
 
-  <!-- ======================================================================= -->
-  <!-- APPLICATION LOGIC (WEB MIDI DIN ENGINE + UI + PATCH LIBRARIAN)          -->
-  <!-- ======================================================================= -->
+    <!-- ======================================================================
+         MAIN WORKSPACE: INTEGRATED 8-ROW SYNTH ROUTER + LAUNCHPAD MINI MK3 MATRIX
+         ====================================================================== -->
+    <main class="ink-box p-3 sm:p-5 relative">
+      <!-- Top Scene Launcher Bar (Launches Vertical Columns 1..8 across ALL 8 Synths) -->
+      <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr_56px] gap-3 items-center mb-3">
+        <div class="flex items-center justify-between bg-[#17091d] px-3 py-2 rounded-xl border-2 border-[#09030b]">
+          <span class="font-bubble text-sm text-[#ffe066] tracking-wide">★ SYNTH ROW TARGETS</span>
+          <button id="btnChaosMutate" class="ink-pill px-2.5 py-0.5 bg-[#ff4d94] text-[#09030b] text-[11px] font-extrabold" title="Generate Fresh Kawaii-Acid Patterns for Active/Selected Clip">
+            ✦ CANDY MUTATE
+          </button>
+        </div>
+
+        <!-- 8 Column Scene Launch Headers + MK3 Top CC 91..98 Mirror -->
+        <div class="grid grid-cols-8 gap-1.5 sm:gap-2">
+          <!-- Dynamically populated Scene Launch Buttons -->
+          <div id="sceneHeaderRow" class="col-span-8 grid grid-cols-8 gap-1.5 sm:gap-2"></div>
+        </div>
+
+        <!-- Novation Logo LED Indicator (CC 99) -->
+        <div class="hidden lg:flex flex-col items-center justify-center">
+          <div id="novationLogoLed" class="w-10 h-10 rounded-xl bg-[#ff4d94] border-[2.5px] border-[#09030b] shadow-[2px_2px_0px_#09030b] flex items-center justify-center font-bubble text-xs text-[#09030b] transition-transform duration-75" title="Launchpad MK3 Logo LED (CC 99)">
+            MK3
+          </div>
+        </div>
+      </div>
+
+      <!-- MK3 TOP CONTROL ROW (CC 91 - CC 98) HARDWARE MIRROR -->
+      <div class="grid grid-cols-1 lg:grid-cols-[340px_1fr_56px] gap-3 items-center mb-3">
+        <div class="text-[11px] font-mono-tech text-[#b87aff] px-1 hidden lg:block">
+          TOP BUTTONS (CC 91–98) &rarr; HARDWARE SHORTCUTS
+        </div>
+        <div id="mk3TopButtonsRow" class="grid grid-cols-8 gap-1.5 sm:gap-2"></div>
+        <div class="hidden lg:block text-center text-[10px] font-mono-tech text-[#ff9966] font-bold">ROW STOP</div>
+      </div>
+
+      <!-- ====================================================================
+           8 SYNCHRONIZED TRACK ROWS (EACH ROW = 1 SYNTH TARGET + 8 SEQUENCE PADS + 1 RIGHT SCENE/STOP BUTTON)
+           ==================================================================== -->
+      <div id="matrixRowsContainer" class="flex flex-col gap-2.5">
+        <!-- Rendered via JS for tight bi-directional state sync -->
+      </div>
+    </main>
+
+    <!-- ======================================================================
+         BOTTOM COLLAPSIBLE 16-STEP PATTERN EDITOR & SYNTH TWEAK DRAWER
+         ====================================================================== -->
+    <section class="ink-box p-3 sm:p-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b-2 border-[#09030b]">
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="px-3 py-1 rounded-full bg-[#ffe066] text-[#09030b] font-bubble text-sm border-2 border-[#09030b]">
+            ✎ CLIP PATTERN INSPECTOR
+          </span>
+          <span id="editorClipBadge" class="font-mono-tech text-xs sm:text-sm font-extrabold text-[#4dffb8]">
+            ROW 1 (ACID DROOL) &bull; CLIP 1
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="text-xs font-mono-tech text-[#e4c6f0] flex items-center gap-1.5">
+            <span>OCTAVE:</span>
+            <select id="editorOctaveSelect" class="kawaii-select !py-0.5">
+              <option value="-24">-2 Oct</option>
+              <option value="-12">-1 Oct</option>
+              <option value="0" selected>0 (Base)</option>
+              <option value="12">+1 Oct</option>
+              <option value="24">+2 Oct</option>
+            </select>
+          </label>
+
+          <label class="text-xs font-mono-tech text-[#e4c6f0] flex items-center gap-1.5">
+            <span>GATE:</span>
+            <select id="editorGateSelect" class="kawaii-select !py-0.5">
+              <option value="0.25">Staccato (25%)</option>
+              <option value="0.55" selected>Punchy (55%)</option>
+              <option value="0.85">Legato (85%)</option>
+            </select>
+          </label>
+
+          <button id="btnClearClip" class="ink-pill px-3 py-1 bg-[#ff2a55] text-white text-xs font-extrabold">
+            CLEAR STEPS
+          </button>
+          <button id="btnRandomClip" class="ink-pill px-3 py-1 bg-[#4dffb8] text-[#09030b] text-xs font-extrabold">
+            🎲 RANDOMIZE CLIP
+          </button>
+          <button id="btnExportJson" class="ink-pill px-3 py-1 bg-[#b87aff] text-[#09030b] text-xs font-extrabold">
+            EXPORT JSON
+          </button>
+        </div>
+      </div>
+
+      <!-- 16-Step Interactive Grid for the Selected Clip -->
+      <div class="mt-3 overflow-x-auto pb-1">
+        <div id="stepEditorGrid" class="min-w-[680px] grid grid-cols-16 gap-1.5" style="grid-template-columns: repeat(16, minmax(0, 1fr));">
+          <!-- 16 interactive step columns rendered here -->
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT: WEB MIDI ENGINE, NOVATION MK3 SYSEX DRIVER, SCHEDULER & SYNTH
+       ========================================================================== -->
   <script>
     /**
-     * MODAL COBALT8 / COBALT8M COMPLETE MIDI CC SPECIFICATION
-     * Strictly mapped to every parameter in the user's CC reference PDF.
+     * ==========================================================================
+     * 1. NOVATION LAUNCHPAD MINI MK3 HARDWARE CONSTANTS & COLOR PALETTE
+     * ==========================================================================
+     * Programmer Mode SysEx Header: F0 00 20 29 02 0D
+     * Enter Programmer Mode: F0 00 20 29 02 0D 0E 01 F7
+     * Exit to Live Mode:     F0 00 20 29 02 0D 0E 00 F7
+     * LED Lighting SysEx:    F0 00 20 29 02 0D 03 <entries...> F7
+     *   Entry Type 0x00 = Static palette color: [0x00, ledIndex, colorIndex(0..127)]
+     *   Entry Type 0x01 = Flashing color:       [0x01, ledIndex, colorB, colorA]
+     *   Entry Type 0x02 = Pulsing color:        [0x02, ledIndex, colorIndex]
+     *   Entry Type 0x03 = RGB color (7-bit):    [0x03, ledIndex, r(0..127), g(0..127), b(0..127)]
      */
-    const COBALT8_PARAMS = [
-      // 1. Oscillators & Voice
-      { cc: 62, name: 'Osc1 Algo', group: 'osc1', default: 0, color: 'cyan', bipolar: false },
-      { cc: 16, name: 'Osc1 Param A', group: 'osc1', default: 0, color: 'cyan', bipolar: false },
-      { cc: 19, name: 'Osc1 Param B', group: 'osc1', default: 0, color: 'cyan', bipolar: false },
-      { cc: 14, name: 'Osc1 Tune', group: 'osc1-tune', default: 64, color: 'cyan', bipolar: true },
-      { cc: 15, name: 'Osc1 Fine', group: 'osc1-tune', default: 64, color: 'cyan', bipolar: true },
+    const LP_SYSEX_HEADER = [0xF0, 0x00, 0x20, 0x29, 0x02, 0x0D];
+    const LP_ENTER_PROG   = [...LP_SYSEX_HEADER, 0x0E, 0x01, 0xF7];
+    const LP_EXIT_PROG    = [...LP_SYSEX_HEADER, 0x0E, 0x00, 0xF7];
 
-      { cc: 63, name: 'Osc2 Algo', group: 'osc2', default: 0, color: 'amber', bipolar: false },
-      { cc: 17, name: 'Osc2 Param A', group: 'osc2', default: 0, color: 'amber', bipolar: false },
-      { cc: 20, name: 'Osc2 Param B', group: 'osc2', default: 0, color: 'amber', bipolar: false },
-      { cc: 30, name: 'Osc2 Tune', group: 'osc2-tune', default: 64, color: 'amber', bipolar: true },
-      { cc: 31, name: 'Osc2 Fine', group: 'osc2-tune', default: 64, color: 'amber', bipolar: true },
-
-      { cc: 18, name: 'Osc Mix', group: 'voice-top', default: 64, color: 'cyan', bipolar: true },
-      { cc: 9,  name: 'Voice Mode', group: 'voice-top', default: 0, color: 'amber', bipolar: false },
-      { cc: 5,  name: 'Glide', group: 'voice-top', default: 64, color: 'cyan', bipolar: true },
-      { cc: 40, name: 'Octave', group: 'voice-bottom', default: 64, color: 'cyan', bipolar: true },
-      { cc: 75, name: 'Transpose', group: 'voice-bottom', default: 64, color: 'cyan', bipolar: true },
-      { cc: 96, name: 'Chord Mode', group: 'voice-bottom', default: 0, color: 'amber', bipolar: false },
-
-      // 2. Filter
-      { cc: 34, name: 'Cutoff', group: 'filter', default: 100, color: 'cyan', bipolar: false },
-      { cc: 35, name: 'Resonance', group: 'filter', default: 15, color: 'amber', bipolar: false },
-      { cc: 33, name: 'Morph', group: 'filter', default: 0, color: 'cyan', bipolar: false },
-      { cc: 42, name: 'Filter Type', group: 'filter', default: 0, color: 'amber', bipolar: false },
-
-      // 3. Envelopes (FEG, AEG, MEG & Global)
-      { cc: 22, name: 'FEG Attack', group: 'feg', default: 5, color: 'cyan', bipolar: false },
-      { cc: 23, name: 'FEG Decay', group: 'feg', default: 45, color: 'cyan', bipolar: false },
-      { cc: 24, name: 'FEG Sustain', group: 'feg', default: 60, color: 'cyan', bipolar: false },
-      { cc: 25, name: 'FEG Release', group: 'feg', default: 35, color: 'cyan', bipolar: false },
-      { cc: 32, name: 'FEG Amount', group: 'feg', default: 85, color: 'amber', bipolar: true },
-      { cc: 81, name: 'FEG Type', group: 'feg', default: 0, color: 'cyan', bipolar: false },
-
-      { cc: 26, name: 'AEG Attack', group: 'aeg', default: 2, color: 'amber', bipolar: false },
-      { cc: 27, name: 'AEG Decay', group: 'aeg', default: 50, color: 'amber', bipolar: false },
-      { cc: 28, name: 'AEG Sustain', group: 'aeg', default: 100, color: 'amber', bipolar: false },
-      { cc: 29, name: 'AEG Release', group: 'aeg', default: 30, color: 'amber', bipolar: false },
-      { cc: 51, name: 'AEG Depth', group: 'aeg', default: 127, color: 'cyan', bipolar: false },
-      { cc: 80, name: 'AEG Type', group: 'aeg', default: 0, color: 'amber', bipolar: false },
-
-      { cc: 43, name: 'MEG Attack', group: 'meg', default: 10, color: 'violet', bipolar: false },
-      { cc: 44, name: 'MEG Decay', group: 'meg', default: 50, color: 'violet', bipolar: false },
-      { cc: 45, name: 'MEG Sustain', group: 'meg', default: 64, color: 'violet', bipolar: false },
-      { cc: 46, name: 'MEG Release', group: 'meg', default: 40, color: 'violet', bipolar: false },
-      { cc: 49, name: 'MEG Depth', group: 'meg', default: 64, color: 'amber', bipolar: true },
-      { cc: 82, name: 'MEG Type', group: 'meg', default: 0, color: 'violet', bipolar: false },
-
-      { cc: 84, name: 'All Attack', group: 'all-eg', default: 64, color: 'cyan', bipolar: true },
-      { cc: 85, name: 'All Decay', group: 'all-eg', default: 64, color: 'cyan', bipolar: true },
-      { cc: 86, name: 'All Sustain', group: 'all-eg', default: 64, color: 'cyan', bipolar: true },
-      { cc: 87, name: 'All Release', group: 'all-eg', default: 64, color: 'cyan', bipolar: true },
-
-      // 4. LFOs (1, 2 & 3)
-      { cc: 36, name: 'LFO1 Rate', group: 'lfo1', default: 45, color: 'cyan', bipolar: false },
-      { cc: 37, name: 'LFO1 Depth', group: 'lfo1', default: 0, color: 'cyan', bipolar: false },
-      { cc: 39, name: 'LFO1 Shape', group: 'lfo1', default: 0, color: 'cyan', bipolar: false },
-      { cc: 52, name: 'LFO1 Sync', group: 'lfo1', default: 0, color: 'amber', bipolar: false },
-      { cc: 56, name: 'LFO1 Mode', group: 'lfo1', default: 0, color: 'cyan', bipolar: false },
-
-      { cc: 47, name: 'LFO2 Rate', group: 'lfo2', default: 55, color: 'amber', bipolar: false },
-      { cc: 48, name: 'LFO2 Depth', group: 'lfo2', default: 0, color: 'amber', bipolar: false },
-      { cc: 50, name: 'LFO2 Shape', group: 'lfo2', default: 0, color: 'amber', bipolar: false },
-      { cc: 54, name: 'LFO2 Sync', group: 'lfo2', default: 0, color: 'cyan', bipolar: false },
-      { cc: 57, name: 'LFO2 Mode', group: 'lfo2', default: 0, color: 'amber', bipolar: false },
-
-      { cc: 3,  name: 'LFO3 Rate', group: 'lfo3', default: 60, color: 'violet', bipolar: false },
-      { cc: 13, name: 'LFO3 Depth', group: 'lfo3', default: 0, color: 'violet', bipolar: false },
-      { cc: 21, name: 'LFO3 Shape', group: 'lfo3', default: 0, color: 'violet', bipolar: false },
-
-      // 5. FX & Audio / Gain
-      { cc: 73,  name: 'FX Amount', group: 'fx-audio', default: 40, color: 'cyan', bipolar: false },
-      { cc: 41,  name: 'Delay Mode', group: 'fx-audio', default: 0, color: 'amber', bipolar: false },
-      { cc: 55,  name: 'Delay Sync', group: 'fx-audio', default: 0, color: 'amber', bipolar: false },
-      { cc: 83,  name: 'Audio In', group: 'fx-audio', default: 0, color: 'cyan', bipolar: false },
-      { cc: 119, name: 'Patch Gain', group: 'fx-audio', default: 64, color: 'amber', bipolar: false },
-      { cc: 7,   name: 'Main Volume', group: 'fx-audio', default: 110, color: 'cyan', bipolar: false },
-
-      // 6. Arpeggiator & Sequencer
-      { cc: 58, name: 'Arp Status', group: 'arp', default: 0, color: 'cyan', bipolar: false },
-      { cc: 53, name: 'Arp Gate', group: 'arp', default: 64, color: 'cyan', bipolar: false },
-      { cc: 59, name: 'Arp Octave', group: 'arp', default: 0, color: 'amber', bipolar: false },
-      { cc: 60, name: 'Arp Dir', group: 'arp', default: 0, color: 'amber', bipolar: false },
-      { cc: 61, name: 'Arp Div', group: 'arp', default: 64, color: 'cyan', bipolar: false },
-      { cc: 78, name: 'Swing', group: 'arp', default: 64, color: 'amber', bipolar: true },
-
-      { cc: 67, name: 'Seq Length', group: 'seq', default: 127, color: 'amber', bipolar: false },
-      { cc: 79, name: 'Seq Quantise', group: 'seq', default: 0, color: 'cyan', bipolar: false },
-      { cc: 68, name: 'Seq Mute', group: 'seq', default: 0, color: 'amber', bipolar: false },
-      { cc: 70, name: 'Seq Hold', group: 'seq', default: 0, color: 'cyan', bipolar: false },
-      { cc: 71, name: 'Seq Loop', group: 'seq', default: 0, color: 'cyan', bipolar: false },
-      { cc: 72, name: 'Seq Record', group: 'seq', default: 0, color: 'amber', bipolar: false },
-      { cc: 69, name: 'Seq Clear', group: 'seq', default: 0, color: 'amber', bipolar: false },
-
-      // 8. Performance Knobs
-      { cc: 0,  name: 'Bank Change', group: 'perf-knobs', default: 0, color: 'cyan', bipolar: false },
-      { cc: 11, name: 'Expr Pedal', group: 'perf-knobs', default: 0, color: 'amber', bipolar: false },
-      { cc: 64, name: 'Sustain', group: 'perf-knobs', default: 0, color: 'cyan', bipolar: false },
+    // Junko Mizuno Signature Row Themes (Hex for Web UI + 7-bit RGB [0..127] for MK3 Hardware)
+    const ROW_THEMES = [
+      {
+        id: 0,
+        name: '01. ACID DROOL',
+        role: 'BASSLINE',
+        hex: '#ff4d94',
+        dimHex: '#4f1630',
+        rgb: [127, 22, 68],
+        dimRgb: [22, 3, 11],
+        paletteIdx: 53, // Hot Pink
+        internalVoice: 'acid',
+        defaultChannel: 1
+      },
+      {
+        id: 1,
+        name: '02. POISON BELL',
+        role: 'FM LEAD',
+        hex: '#4dffb8',
+        dimHex: '#134d36',
+        rgb: [22, 127, 82],
+        dimRgb: [3, 22, 13],
+        paletteIdx: 21, // Mint Green
+        internalVoice: 'bell',
+        defaultChannel: 2
+      },
+      {
+        id: 2,
+        name: '03. BRUISED VELVET',
+        role: 'CHORD PAD',
+        hex: '#b87aff',
+        dimHex: '#382252',
+        rgb: [82, 42, 127],
+        dimRgb: [14, 6, 24],
+        paletteIdx: 49, // Violet
+        internalVoice: 'pad',
+        defaultChannel: 3
+      },
+      {
+        id: 3,
+        name: '04. SKULL KICK',
+        role: 'SUB / KICK',
+        hex: '#ff2a55',
+        dimHex: '#4d0c1a',
+        rgb: [127, 10, 32],
+        dimRgb: [22, 2, 5],
+        paletteIdx: 5, // Cherry Red
+        internalVoice: 'kick',
+        defaultChannel: 10
+      },
+      {
+        id: 4,
+        name: '05. CANDY SNARE',
+        role: 'PERCUSSION',
+        hex: '#ffe066',
+        dimHex: '#4d4219',
+        rgb: [127, 106, 25],
+        dimRgb: [22, 18, 3],
+        paletteIdx: 13, // Yellow
+        internalVoice: 'snare',
+        defaultChannel: 10
+      },
+      {
+        id: 5,
+        name: '06. PEACH SYRUP',
+        role: 'ARPEGGIO',
+        hex: '#ff9966',
+        dimHex: '#4d2b1a',
+        rgb: [127, 62, 28],
+        dimRgb: [22, 9, 4],
+        paletteIdx: 9, // Orange/Peach
+        internalVoice: 'arp',
+        defaultChannel: 4
+      },
+      {
+        id: 6,
+        name: '07. GHOST TEARS',
+        role: 'PLUCK SYNTH',
+        hex: '#5ce1e6',
+        dimHex: '#184447',
+        rgb: [28, 108, 115],
+        dimRgb: [4, 18, 20],
+        paletteIdx: 37, // Cyan
+        internalVoice: 'pluck',
+        defaultChannel: 5
+      },
+      {
+        id: 7,
+        name: '08. SUGAR CHOIR',
+        role: 'COUNTER MELODY',
+        hex: '#ff85e4',
+        dimHex: '#4d2344',
+        rgb: [127, 45, 108],
+        dimRgb: [20, 6, 17],
+        paletteIdx: 57, // Magenta
+        internalVoice: 'choir',
+        defaultChannel: 6
+      }
     ];
 
-    // 7. Modulation Matrix Slots (1-8)
-    const MOD_MATRIX_SLOTS = [
-      { slot: 1, srcCC: 100, dstCC: 108, depCC: 88 },
-      { slot: 2, srcCC: 101, dstCC: 109, depCC: 89 },
-      { slot: 3, srcCC: 102, dstCC: 110, depCC: 90 },
-      { slot: 4, srcCC: 103, dstCC: 111, depCC: 91 },
-      { slot: 5, srcCC: 104, dstCC: 112, depCC: 92 },
-      { slot: 6, srcCC: 105, dstCC: 113, depCC: 93 },
-      { slot: 7, srcCC: 106, dstCC: 114, depCC: 94 },
-      { slot: 8, srcCC: 107, dstCC: 115, depCC: 95 },
-    ];
+    // Note Name Helper
+    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+    function midiToNoteName(midi) {
+      if (midi === null || midi === undefined) return '---';
+      const octave = Math.floor(midi / 12) - 1;
+      return `${NOTE_NAMES[midi % 12]}${octave}`;
+    }
 
-    // Global State
+    /**
+     * ==========================================================================
+     * 2. MUSICAL PRESET SEQUENCES (8 ROWS × 8 CLIPS = 64 CURATED PATTERNS)
+     * ==========================================================================
+     * Each clip is an object: { name, octaveShift, gate, steps: Array(16) }
+     * Each step is { note: number|null, vel: number (1..127), accent: boolean }
+     */
+    function createMusicalPresets() {
+      // Scale pool in F Minor / Phrygian Dominant ("Kawaii Noir" dark-cute vibe)
+      const bassPatterns = [
+        [41, null, 41, 53, null, 41, 44, null, 41, null, 48, 41, 49, 48, 44, null],
+        [41, 41, null, 41, 53, null, 41, 46, 48, null, 48, 53, 49, null, 44, 43],
+        [36, null, 48, null, 36, 39, 41, null, 44, null, 56, null, 43, 41, 39, null],
+        [41, null, null, 41, null, 41, 53, null, 44, null, null, 44, 48, null, 49, 48],
+        [41, 53, 41, 53, 44, 56, 44, 56, 46, 58, 46, 58, 48, 60, 49, 48],
+        [41, null, 44, 46, 48, null, 53, 51, 49, 48, 46, 44, 41, null, 39, 41],
+        [41, 41, 41, null, 44, 44, null, 46, 48, 48, null, 53, 49, 48, 44, 43],
+        [41, null, 53, 51, 49, null, 48, 46, 44, null, 43, 41, 39, 41, null, null]
+      ];
+
+      const bellPatterns = [
+        [77, null, 75, null, 72, null, 68, 72, 75, null, 77, 80, 79, null, 75, null],
+        [84, null, 80, 79, 77, null, 75, null, 77, 79, 80, null, 75, null, 72, null],
+        [72, 75, 77, 80, 84, null, 80, null, 79, 77, 75, 72, 75, null, null, null],
+        [77, null, null, 77, 80, null, 79, null, 75, null, null, 75, 72, null, 75, null],
+        [84, 82, 80, 79, 77, 75, 72, 75, 77, 80, 84, 87, 84, 80, 79, 77],
+        [null, 77, null, 80, null, 84, null, 82, null, 80, null, 79, null, 75, null, 72],
+        [77, 77, null, 84, null, 82, 80, null, 79, 79, null, 80, 77, null, null, null],
+        [89, null, 87, 84, 80, null, 79, 77, 75, 77, 80, 84, 87, null, 84, null]
+      ];
+
+      const padPatterns = [
+        [65, null, null, null, null, null, null, null, 68, null, null, null, null, null, null, null],
+        [60, null, null, null, 63, null, null, null, 65, null, null, null, 67, null, null, null],
+        [68, null, null, null, null, null, 67, null, 65, null, null, null, null, null, 63, null],
+        [72, null, null, null, null, null, null, null, 70, null, null, null, 68, null, null, null],
+        [65, null, 68, null, 72, null, 75, null, 73, null, 72, null, 68, null, 67, null],
+        [61, null, null, null, null, null, null, null, 60, null, null, null, null, null, null, null],
+        [65, null, null, 68, null, null, 72, null, 70, null, null, 68, null, null, 67, null],
+        [77, null, null, null, 75, null, null, null, 72, null, null, null, 68, null, null, null]
+      ];
+
+      const kickPatterns = [
+        [36, null, null, null, 36, null, null, null, 36, null, null, null, 36, null, null, null],
+        [36, null, null, 36, null, null, 36, null, 36, null, null, 36, null, null, 36, 36],
+        [36, null, null, null, 36, null, null, 36, null, null, 36, null, 36, null, null, null],
+        [36, null, 36, null, 36, null, 36, null, 36, null, 36, null, 36, 36, 36, 36],
+        [36, null, null, null, null, null, 36, null, 36, null, null, null, 36, null, 36, null],
+        [36, 36, null, null, 36, null, null, null, 36, 36, null, null, 36, null, 36, null],
+        [36, null, null, 36, 36, null, null, null, 36, null, null, 36, 36, null, 36, null],
+        [36, null, null, null, 36, null, null, null, 36, null, 36, null, 36, 36, 36, null]
+      ];
+
+      const snarePatterns = [
+        [null, null, null, null, 38, null, null, null, null, null, null, null, 38, null, null, null],
+        [null, null, 42, null, 38, null, 42, null, null, null, 42, null, 38, null, 42, 42],
+        [null, null, null, null, 38, null, null, 38, null, 38, null, null, 38, null, null, 38],
+        [42, 42, 42, 42, 38, 42, 42, 42, 42, 42, 42, 42, 38, 42, 46, 42],
+        [null, null, null, null, 39, null, null, null, null, null, null, null, 39, null, 38, 38],
+        [null, 42, null, 42, 38, 42, null, 42, null, 42, null, 42, 38, 42, 46, null],
+        [null, null, null, null, 38, null, 38, null, null, null, 38, null, 38, 38, 38, 38],
+        [46, null, 42, null, 38, null, 42, 46, null, 42, null, 42, 38, 38, 46, 46]
+      ];
+
+      const arpPatterns = [
+        [65, 68, 72, 77, 65, 68, 72, 77, 68, 72, 75, 80, 67, 70, 75, 79],
+        [77, 72, 68, 65, 77, 72, 68, 65, 80, 75, 72, 68, 79, 75, 70, 67],
+        [65, 77, 68, 80, 72, 84, 75, 87, 73, 85, 72, 84, 68, 80, 67, 79],
+        [65, null, 72, 77, null, 72, 68, null, 65, 72, null, 77, 80, 77, 72, 68],
+        [60, 65, 68, 72, 75, 72, 68, 65, 61, 65, 68, 73, 77, 73, 68, 65],
+        [72, 75, 77, 75, 72, 68, 65, 68, 72, 75, 79, 80, 79, 75, 72, 68],
+        [65, 65, 77, 77, 68, 68, 80, 80, 72, 72, 84, 84, 70, 70, 82, 82],
+        [84, 80, 77, 72, 82, 79, 75, 70, 80, 77, 73, 68, 79, 75, 72, 67]
+      ];
+
+      const pluckPatterns = [
+        [null, 65, null, 68, null, 72, null, 70, null, 68, null, 65, null, 63, null, 65],
+        [72, null, 72, 75, null, 77, null, 75, 72, null, 68, null, 70, null, 72, null],
+        [null, 77, 75, null, 72, null, 68, 72, null, 75, 77, null, 80, null, 79, null],
+        [65, 72, null, 65, 73, null, 65, 75, null, 65, 73, null, 65, 72, null, 68],
+        [null, 60, null, 63, null, 65, null, 67, null, 68, null, 70, null, 72, null, 75],
+        [77, null, null, 75, null, null, 72, null, 73, null, null, 72, null, null, 68, null],
+        [68, 72, 68, null, 67, 70, 67, null, 65, 68, 65, null, 63, 67, 65, null],
+        [80, null, 77, null, 75, null, 72, null, 73, null, 72, null, 68, null, 67, null]
+      ];
+
+      const choirPatterns = [
+        [72, null, null, null, null, null, null, null, 75, null, null, null, null, null, null, null],
+        [77, null, null, null, null, null, 75, null, 72, null, null, null, null, null, null, null],
+        [68, null, null, null, 72, null, null, null, 73, null, null, null, 72, null, null, null],
+        [80, null, null, null, 79, null, null, null, 77, null, null, null, 75, null, null, null],
+        [72, null, null, null, 73, null, null, null, 75, null, null, null, 77, null, null, null],
+        [84, null, null, null, null, null, null, null, 80, null, null, null, 79, null, null, null],
+        [75, null, null, null, 77, null, null, null, 72, null, null, null, 70, null, null, null],
+        [77, null, null, null, 80, null, null, null, 84, null, null, null, 87, null, null, null]
+      ];
+
+      const allBanks = [
+        bassPatterns,
+        bellPatterns,
+        padPatterns,
+        kickPatterns,
+        snarePatterns,
+        arpPatterns,
+        pluckPatterns,
+        choirPatterns
+      ];
+
+      return allBanks.map((bank, rowIdx) =>
+        bank.map((noteArr, colIdx) => ({
+          name: `CLIP ${colIdx + 1}`,
+          octaveShift: 0,
+          gate: rowIdx === 2 || rowIdx === 7 ? 0.85 : 0.55,
+          steps: noteArr.map((n, stepIdx) => ({
+            note: n,
+            vel: n !== null ? (stepIdx % 4 === 0 ? 118 : 96) : 100,
+            accent: stepIdx % 4 === 0 && n !== null
+          }))
+        }))
+      );
+    }
+
+    /**
+     * ==========================================================================
+     * 3. BUILT-IN "MIZUNO SUGAR-SYNTH" MULTI-TIMBRAL WEB AUDIO ENGINE
+     * ==========================================================================
+     * Ensures immediate, lush, musical audio playback on every row even when no
+     * external hardware synth is plugged in—and can be layered with external MIDI!
+     */
+    class MizunoInternalSynth {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = 0.28;
+
+          // Subtle stereo compressor for punchy pop-electronic glue
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.value = -14;
+          comp.knee.value = 18;
+          comp.ratio.value = 4;
+          comp.attack.value = 0.005;
+          comp.release.value = 0.15;
+
+          this.masterGain.connect(comp);
+          comp.connect(this.ctx.destination);
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      midiToFreq(note) {
+        return 440 * Math.pow(2, (note - 69) / 12);
+      }
+
+      triggerNote(voiceType, midiNote, velocity, durationSec) {
+        try {
+          this.ensureContext();
+          const now = this.ctx.currentTime;
+          const velNorm = Math.max(0.05, Math.min(1, velocity / 127));
+          const freq = this.midiToFreq(midiNote);
+
+          if (voiceType === 'kick') {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(145, now);
+            osc.frequency.exponentialRampToValueAtTime(38, now + 0.14);
+            gain.gain.setValueAtTime(velNorm * 0.95, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+            osc.connect(gain);
+            gain.connect(this.masterGain);
+            osc.start(now);
+            osc.stop(now + 0.3);
+            return;
+          }
+
+          if (voiceType === 'snare') {
+            // Snare / Hi-hat based on MIDI note
+            const isHat = midiNote >= 42;
+            const bufferSize = Math.floor(this.ctx.sampleRate * (isHat ? 0.08 : 0.19));
+            const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+            const noise = this.ctx.createBufferSource();
+            noise.buffer = buffer;
+
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = isHat ? 'highpass' : 'bandpass';
+            filter.frequency.value = isHat ? 6800 : 1800;
+
+            const gain = this.ctx.createGain();
+            gain.gain.setValueAtTime(velNorm * (isHat ? 0.35 : 0.65), now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + (isHat ? 0.07 : 0.18));
+
+            noise.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.masterGain);
+            noise.start(now);
+            return;
+          }
+
+          // Melodic Voices: acid, bell, pad, arp, pluck, choir
+          const osc = this.ctx.createOscillator();
+          const subOsc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          if (voiceType === 'acid') {
+            osc.type = 'sawtooth';
+            subOsc.type = 'square';
+            subOsc.frequency.value = freq * 0.5;
+            filter.type = 'lowpass';
+            filter.Q.value = 11;
+            filter.frequency.setValueAtTime(freq * 1.4, now);
+            filter.frequency.exponentialRampToValueAtTime(freq * 7.5, now + 0.04);
+            filter.frequency.exponentialRampToValueAtTime(freq * 1.6, now + Math.max(0.12, durationSec));
+          } else if (voiceType === 'bell') {
+            osc.type = 'triangle';
+            subOsc.type = 'sine';
+            subOsc.frequency.value = freq * 2.0;
+            filter.type = 'lowpass';
+            filter.frequency.value = 5200;
+          } else if (voiceType === 'pad' || voiceType === 'choir') {
+            osc.type = 'sawtooth';
+            subOsc.type = 'triangle';
+            subOsc.frequency.value = freq * 1.004; // Lush detune
+            filter.type = 'lowpass';
+            filter.frequency.value = 1900;
+          } else {
+            // arp / pluck
+            osc.type = 'square';
+            subOsc.type = 'sawtooth';
+            subOsc.frequency.value = freq * 0.997;
+            filter.type = 'lowpass';
+            filter.Q.value = 4;
+            filter.frequency.setValueAtTime(4200, now);
+            filter.frequency.exponentialRampToValueAtTime(750, now + Math.max(0.1, durationSec));
+          }
+
+          osc.frequency.value = freq;
+
+          const attack = (voiceType === 'pad' || voiceType === 'choir') ? 0.08 : 0.008;
+          const release = (voiceType === 'pad' || voiceType === 'choir') ? 0.25 : 0.08;
+          const endTime = now + Math.max(0.08, durationSec);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(velNorm * 0.34, now + attack);
+          gain.gain.exponentialRampToValueAtTime(0.0008, endTime + release);
+
+          const subGain = this.ctx.createGain();
+          subGain.gain.value = 0.45;
+
+          osc.connect(filter);
+          subOsc.connect(subGain);
+          subGain.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(endTime + release + 0.02);
+          subOsc.stop(endTime + release + 0.02);
+        } catch (err) {
+          // Audio context safely ignored if blocked prior to user gesture
+        }
+      }
+    }
+
+    /**
+     * ==========================================================================
+     * 4. GLOBAL APPLICATION STATE
+     * ==========================================================================
+     */
     const state = {
       midiAccess: null,
-      midiOut: null,
-      midiIn: null,
-      channel: 0, // 0-indexed (0 = Channel 1)
-      ccValues: {},
-      knobElements: {}, // Map CC -> { arc, pointer, valText, defaultVal, color, bipolar }
-      activeEG: 'FEG',
-      baseOctave: 48, // C3
-      sustainOn: false,
-      savedPatches: {}
+      lpInput: null,
+      lpOutput: null,
+      externalOutputs: [], // Array of Web MIDI MIDIOutput objects
+      isPlaying: false,
+      bpm: 124,
+      quantizeBars: 4, // 4 = 1 Bar (4 quarter beats), 1 = 1 Beat, 0 = Instant
+      midiClockEnabled: false,
+      viewMode: 'CLIPS', // 'CLIPS' (8x8 Clip Matrix) or 'STEPS' (Step Editor on Launchpad)
+      selectedRow: 0,
+      selectedClip: 0,
+      currentStep: 0, // 0..15
+      beatCount: 0,
+      lastTapTime: 0,
+
+      // 8 Synth Rows Configuration
+      tracks: ROW_THEMES.map((theme, idx) => ({
+        row: idx,
+        name: theme.name,
+        role: theme.role,
+        theme,
+        targetPortId: 'INTERNAL', // 'INTERNAL' or MIDIOutput.id or 'BOTH:<id>'
+        channel: theme.defaultChannel, // 1..16
+        muted: false,
+        activeClip: null, // 0..7 or null
+        queuedClip: null, // 0..7 or 'STOP' or null
+        activeNotes: new Set() // Currently sounding MIDI note numbers for clean Note-Off
+      })),
+
+      // 8x8 Clip Library
+      clips: createMusicalPresets()
     };
 
-    // Initialize default CC values
-    COBALT8_PARAMS.forEach(p => { state.ccValues[p.cc] = p.default; });
-    MOD_MATRIX_SLOTS.forEach(s => {
-      state.ccValues[s.srcCC] = 0;
-      state.ccValues[s.dstCC] = 0;
-      state.ccValues[s.depCC] = 64; // Bipolar center
-    });
-    // Joystick & Perf defaults
-    [1, 116, 117, 118].forEach(cc => { state.ccValues[cc] = 0; });
+    const internalSynth = new MizunoInternalSynth();
 
-    // =========================================================================
-    // WEB MIDI ENGINE (5-PIN DIN OPTIMIZED)
-    // =========================================================================
-    async function initWebMIDI() {
+    /**
+     * ==========================================================================
+     * 5. LAUNCHPAD MINI MK3 COORDINATE & SYSEX LED ENGINE
+     * ==========================================================================
+     */
+    // Convert (row 0..7 top-to-bottom, col 0..7 left-to-right) -> MK3 Note (81..88 down to 11..18)
+    function gridToLpNote(row, col) {
+      return (8 - row) * 10 + (col + 1);
+    }
+
+    // Convert MK3 Note -> { row, col } or null if not in 8x8 grid
+    function lpNoteToGrid(note) {
+      const rowFromBottom = Math.floor(note / 10); // 1..8
+      const colFromLeft = note % 10; // 1..8
+      if (rowFromBottom >= 1 && rowFromBottom <= 8 && colFromLeft >= 1 && colFromLeft <= 8) {
+        return { row: 8 - rowFromBottom, col: colFromLeft - 1 };
+      }
+      return null;
+    }
+
+    // Right-Side Scene Launch CC for row 0..7: 89, 79, 69, 59, 49, 39, 29, 19
+    function rowToRightCc(row) {
+      return (8 - row) * 10 + 9;
+    }
+
+    // Top Row Control CCs: 91..98
+    const TOP_CCS = [91, 92, 93, 94, 95, 96, 97, 98];
+    const TOP_LABELS = ['BPM -', 'BPM +', 'PREV ROW', 'NEXT ROW', 'VIEW', 'QUANT', 'PLAY', 'PANIC'];
+
+    // Send raw SysEx message safely to Launchpad Mini MK3
+    function sendLpSysEx(bytes) {
+      if (state.lpOutput && state.lpOutput.state === 'connected') {
+        try {
+          state.lpOutput.send(bytes);
+        } catch (e) {
+          console.warn('SysEx send warning:', e);
+        }
+      }
+    }
+
+    function enterProgrammerMode() {
+      sendLpSysEx(LP_ENTER_PROG);
+      updateToast('Sent SysEx Programmer Mode (F0 00 20 29 02 0D 0E 01 F7) to Launchpad Mini MK3!');
+      setTimeout(() => refreshAllHardwareLeds(), 40);
+    }
+
+    // Full 8x8 + Top + Right + Logo Bulk RGB SysEx Refresh
+    function refreshAllHardwareLeds(stepHitRows = {}) {
+      if (!state.lpOutput || state.lpOutput.state !== 'connected') return;
+
+      const entries = [];
+
+      if (state.viewMode === 'CLIPS') {
+        // 1. 8x8 Main Clip Grid
+        for (let r = 0; r < 8; r++) {
+          const track = state.tracks[r];
+          const [fr, fg, fb] = track.theme.rgb;
+          const [dr, dg, db] = track.theme.dimRgb;
+
+          for (let c = 0; c < 8; c++) {
+            const ledIdx = gridToLpNote(r, c);
+            const clip = state.clips[r][c];
+            const hasNotes = clip.steps.some(s => s.note !== null);
+
+            if (track.queuedClip === c) {
+              // Hardware native flashing between bright white (3) and row palette color
+              entries.push(0x01, ledIdx, 3, track.theme.paletteIdx);
+            } else if (track.activeClip === c) {
+              // Playing clip: bright flash on note hit, vibrant full color otherwise
+              if (stepHitRows[r]) {
+                entries.push(0x03, ledIdx, 127, 127, 127);
+              } else {
+                entries.push(0x03, ledIdx, fr, fg, fb);
+              }
+            } else if (r === state.selectedRow && c === state.selectedClip) {
+              // Selected clip for editing gets a crisp lavender-white tint
+              entries.push(0x03, ledIdx, Math.min(127, dr + 28), Math.min(127, dg + 28), Math.min(127, db + 36));
+            } else if (hasNotes) {
+              // Populated clip slot: subtle pastel glow
+              entries.push(0x03, ledIdx, dr, dg, db);
+            } else {
+              entries.push(0x00, ledIdx, 0);
+            }
+          }
+
+          // 2. Right-Side Row Stop/Status Button (CC 89..19)
+          const rightCc = rowToRightCc(r);
+          if (track.muted) {
+            entries.push(0x03, rightCc, 35, 5, 10);
+          } else if (track.activeClip !== null) {
+            entries.push(0x03, rightCc, fr, fg, fb);
+          } else {
+            entries.push(0x03, rightCc, 8, 4, 12);
+          }
+        }
+      } else {
+        // STEP EDITOR VIEW ON 8x8 GRID:
+        // Rows 0..1 = Steps 0..7 and Steps 8..15 for the selected track!
+        // Rows 2..7 = 6 Musical Pitch Lanes across 8 beats
+        const track = state.tracks[state.selectedRow];
+        const clip = state.clips[state.selectedRow][state.selectedClip];
+        const [fr, fg, fb] = track.theme.rgb;
+
+        for (let r = 0; r < 8; r++) {
+          for (let c = 0; c < 8; c++) {
+            const ledIdx = gridToLpNote(r, c);
+            if (r === 0 || r === 1) {
+              const stepIdx = r * 8 + c;
+              const isCurrent = state.isPlaying && state.currentStep === stepIdx;
+              const hasNote = clip.steps[stepIdx].note !== null;
+              if (isCurrent) {
+                entries.push(0x03, ledIdx, 127, 127, 127);
+              } else if (hasNote) {
+                entries.push(0x03, ledIdx, fr, fg, fb);
+              } else {
+                entries.push(0x03, ledIdx, 10, 5, 15);
+              }
+            } else {
+              // Row selector quick-jump on bottom row (row 7)
+              if (r === 7) {
+                const [tr, tg, tb] = state.tracks[c].theme.rgb;
+                if (c === state.selectedRow) {
+                  entries.push(0x03, ledIdx, 127, 127, 127);
+                } else {
+                  entries.push(0x03, ledIdx, Math.floor(tr * 0.35), Math.floor(tg * 0.35), Math.floor(tb * 0.35));
+                }
+              } else {
+                entries.push(0x00, ledIdx, 0);
+              }
+            }
+          }
+          const rightCc = rowToRightCc(r);
+          entries.push(0x03, rightCc, r === state.selectedRow ? 127 : 10, r === state.selectedRow ? 80 : 4, r === state.selectedRow ? 110 : 14);
+        }
+      }
+
+      // 3. Top Control Row LEDs (CC 91..98)
+      const topColors = [
+        [90, 30, 80],  // 91 BPM-
+        [30, 110, 70], // 92 BPM+
+        [70, 40, 120], // 93 Prev Row
+        [70, 40, 120], // 94 Next Row
+        state.viewMode === 'STEPS' ? [127, 106, 25] : [40, 20, 60], // 95 View Mode
+        [127, 62, 28], // 96 Quantize
+        state.isPlaying ? [22, 127, 82] : [40, 25, 50], // 97 Play
+        [127, 10, 32]  // 98 Panic
+      ];
+      TOP_CCS.forEach((cc, i) => {
+        const [r, g, b] = topColors[i];
+        entries.push(0x03, cc, r, g, b);
+      });
+
+      // 4. Novation Logo LED (CC 99)
+      const isBeat = state.isPlaying && (state.currentStep % 4 === 0);
+      entries.push(0x03, 99, isBeat ? 127 : 45, isBeat ? 40 : 12, isBeat ? 90 : 35);
+
+      sendLpSysEx([...LP_SYSEX_HEADER, 0x03, ...entries, 0xF7]);
+    }
+
+    /**
+     * ==========================================================================
+     * 6. WEB MIDI DEVICE DISCOVERY & BI-DIRECTIONAL MESSAGE HANDLER
+     * ==========================================================================
+     */
+    async function initWebMidi() {
       if (!navigator.requestMIDIAccess) {
-        showToast('Web MIDI API not supported in this browser. Use Chrome, Edge, or Opera.', 'error');
-        updateMonitor('WEB MIDI UNSUPPORTED');
+        updateToast('Web MIDI API not supported in this browser. Internal Sugar-Synth mode active!');
+        refreshTargetDropdowns();
         return;
       }
+
       try {
-        state.midiAccess = await navigator.requestMIDIAccess({ sysex: false });
-        populateMIDIPorts();
-        state.midiAccess.onstatechange = () => populateMIDIPorts();
-        showToast('Web MIDI Ready. Select your 5-pin DIN interface.', 'success');
+        const access = await navigator.requestMIDIAccess({ sysex: true });
+        state.midiAccess = access;
+        access.onstatechange = () => scanMidiPorts();
+        scanMidiPorts();
       } catch (err) {
-        console.error('MIDI Access Error:', err);
-        showToast('MIDI permission denied or blocked.', 'error');
+        console.warn('SysEx MIDI request failed, retrying standard MIDI:', err);
+        try {
+          const access = await navigator.requestMIDIAccess({ sysex: false });
+          state.midiAccess = access;
+          access.onstatechange = () => scanMidiPorts();
+          scanMidiPorts();
+          updateToast('Connected without SysEx permission. Enable SysEx in browser permissions for RGB LEDs.');
+        } catch (err2) {
+          updateToast('MIDI permission denied. Running with Internal Sugar-Synth audio engine.');
+          refreshTargetDropdowns();
+        }
       }
     }
 
-    function populateMIDIPorts() {
-      const outSelect = document.getElementById('midi-out-select');
-      const inSelect = document.getElementById('midi-in-select');
-      const prevOut = outSelect.value;
-      const prevIn = inSelect.value;
+    function scanMidiPorts() {
+      if (!state.midiAccess) return;
 
-      outSelect.innerHTML = '<option value="">-- Select MIDI Out --</option>';
-      inSelect.innerHTML = '<option value="">-- None (1-Way DIN) --</option>';
+      const inputs = Array.from(state.midiAccess.inputs.values());
+      const outputs = Array.from(state.midiAccess.outputs.values());
+      state.externalOutputs = outputs;
 
-      state.midiAccess.outputs.forEach((port) => {
+      const lpInSelect = document.getElementById('lpInSelect');
+      const lpOutSelect = document.getElementById('lpOutSelect');
+      const prevInId = lpInSelect.value;
+      const prevOutId = lpOutSelect.value;
+
+      lpInSelect.innerHTML = '<option value="">LP MK3 In: None</option>';
+      inputs.forEach(inp => {
         const opt = document.createElement('option');
-        opt.value = port.id;
-        opt.textContent = port.name;
-        outSelect.appendChild(opt);
+        opt.value = inp.id;
+        opt.textContent = inp.name;
+        lpInSelect.appendChild(opt);
       });
 
-      state.midiAccess.inputs.forEach((port) => {
+      lpOutSelect.innerHTML = '<option value="">LP MK3 Out: None</option>';
+      outputs.forEach(out => {
         const opt = document.createElement('option');
-        opt.value = port.id;
-        opt.textContent = port.name;
-        inSelect.appendChild(opt);
+        opt.value = out.id;
+        opt.textContent = out.name;
+        lpOutSelect.appendChild(opt);
       });
 
-      // Restore previous selection or auto-select first available output
-      if (prevOut && state.midiAccess.outputs.has(prevOut)) {
-        outSelect.value = prevOut;
-      } else if (state.midiAccess.outputs.size > 0) {
-        const firstOut = state.midiAccess.outputs.values().next().value;
-        outSelect.value = firstOut.id;
-      }
-      selectMIDIOut(outSelect.value);
+      // Auto-detect Launchpad Mini MK3 Input & Output
+      // On Windows/macOS, LP Mini MK3 exposes "LPMiniMK3 MIDI" / "MIDIIN2 (LPMiniMK3 MIDI)" / "Launchpad Mini MK3"
+      const isLpName = (name) => /lpminimk3|launchpad mini mk3/i.test(name);
+      const isPreferredSysExPort = (name) => /midiin2|midiout2|daw|midi/i.test(name);
 
-      if (prevIn && state.midiAccess.inputs.has(prevIn)) {
-        inSelect.value = prevIn;
-        selectMIDIIn(prevIn);
+      let chosenIn = inputs.find(i => i.id === prevInId)
+        || inputs.find(i => isLpName(i.name) && isPreferredSysExPort(i.name))
+        || inputs.find(i => isLpName(i.name));
+
+      let chosenOut = outputs.find(o => o.id === prevOutId)
+        || outputs.find(o => isLpName(o.name) && isPreferredSysExPort(o.name))
+        || outputs.find(o => isLpName(o.name));
+
+      if (chosenIn) {
+        lpInSelect.value = chosenIn.id;
+        bindLpInput(chosenIn);
+      } else {
+        bindLpInput(null);
+      }
+
+      if (chosenOut) {
+        lpOutSelect.value = chosenOut.id;
+        state.lpOutput = chosenOut;
+        enterProgrammerMode();
+      } else {
+        state.lpOutput = null;
+      }
+
+      updateMidiStatusBadge();
+      refreshTargetDropdowns();
+    }
+
+    function bindLpInput(inputPort) {
+      if (state.lpInput) {
+        state.lpInput.onmidimessage = null;
+      }
+      state.lpInput = inputPort;
+      if (inputPort) {
+        inputPort.onmidimessage = handleLpMidiMessage;
       }
     }
 
-    function selectMIDIOut(portId) {
-      state.midiOut = portId ? state.midiAccess.outputs.get(portId) : null;
-      if (state.midiOut) {
-        updateMonitor(`OUT: ${state.midiOut.name}`);
+    function updateMidiStatusBadge() {
+      const dot = document.getElementById('midiStatusDot');
+      const txt = document.getElementById('midiStatusText');
+      if (state.lpInput || state.lpOutput) {
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-[#4dffb8] border-2 border-[#09030b] inline-block shadow-[0_0_8px_#4dffb8]';
+        txt.textContent = 'MK3 LINKED';
+        txt.className = 'text-xs font-mono-tech font-extrabold text-[#4dffb8]';
+      } else if (state.externalOutputs.length > 0) {
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-[#ffe066] border-2 border-[#09030b] inline-block';
+        txt.textContent = `${state.externalOutputs.length} MIDI PORTS`;
+        txt.className = 'text-xs font-mono-tech font-extrabold text-[#ffe066]';
+      } else {
+        dot.className = 'w-3.5 h-3.5 rounded-full bg-[#ff4d94] border-2 border-[#09030b] inline-block';
+        txt.textContent = 'INTERNAL SYNTH';
+        txt.className = 'text-xs font-mono-tech font-extrabold text-[#ff4d94]';
       }
     }
 
-    function selectMIDIIn(portId) {
-      if (state.midiIn) {
-        state.midiIn.onmidimessage = null;
-      }
-      state.midiIn = portId ? state.midiAccess.inputs.get(portId) : null;
-      if (state.midiIn) {
-        state.midiIn.onmidimessage = handleIncomingMIDI;
-        showToast(`2-Way Sync enabled on ${state.midiIn.name}`, 'info');
-      }
-    }
-
-    function sendCC(cc, value, updateUI = false) {
-      const clamped = Math.max(0, Math.min(127, Math.round(value)));
-      state.ccValues[cc] = clamped;
-
-      if (updateUI) {
-        updateKnobVisual(cc, clamped);
-      }
-      updateVisualizersForCC(cc);
-
-      // Transmit over Web MIDI Out
-      if (state.midiOut) {
-        const status = 0xB0 | (state.channel & 0x0F);
-        state.midiOut.send([status, cc & 0x7F, clamped]);
-        blinkLED('led-tx', 'led-cyan');
-        updateMonitor(`TX CH${state.channel + 1} // CC ${cc} → ${clamped}`);
-      }
-    }
-
-    function sendNoteOn(note, velocity = 100) {
-      if (!state.midiOut) return;
-      const status = 0x90 | (state.channel & 0x0F);
-      state.midiOut.send([status, note & 0x7F, velocity & 0x7F]);
-      blinkLED('led-tx', 'led-cyan');
-      updateMonitor(`TX NOTE ON // #${note} VEL ${velocity}`);
-    }
-
-    function sendNoteOff(note) {
-      if (!state.midiOut) return;
-      const status = 0x80 | (state.channel & 0x0F);
-      state.midiOut.send([status, note & 0x7F, 0]);
-      blinkLED('led-tx', 'led-cyan');
-    }
-
-    function handleIncomingMIDI(event) {
+    // Incoming Hardware Launchpad Mini MK3 Messages (Note On/Off & Control Change)
+    function handleLpMidiMessage(event) {
       const [status, data1, data2] = event.data;
       const msgType = status & 0xF0;
-      const msgCh = status & 0x0F;
 
-      if (msgCh !== state.channel) return;
-
-      if (msgType === 0xB0) {
-        // Incoming CC from COBALT8M DIN Out
-        blinkLED('led-rx', 'led-amber');
-        state.ccValues[data1] = data2;
-        updateKnobVisual(data1, data2);
-        updateVisualizersForCC(data1);
-        updateMonitor(`RX CH${msgCh + 1} // CC ${data1} ← ${data2}`);
-      }
-    }
-
-    function blinkLED(id, activeClass) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.classList.remove('led-off');
-      el.classList.add(activeClass);
-      clearTimeout(el._timer);
-      el._timer = setTimeout(() => {
-        el.classList.remove(activeClass);
-        el.classList.add('led-off');
-      }, 90);
-    }
-
-    function updateMonitor(text) {
-      const el = document.getElementById('midi-monitor-text');
-      if (el) el.textContent = text;
-    }
-
-    // =========================================================================
-    // ROTARY KNOB COMPONENT BUILDER (SVG + DRAG + WHEEL + DOUBLE-CLICK)
-    // =========================================================================
-    function createKnobElement({ cc, name, defaultVal, color = 'cyan', bipolar = false, size = 50 }) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'knob-control flex flex-col items-center gap-1 p-1 rounded-lg hover:bg-white/[0.02] transition w-full max-w-[76px]';
-      wrapper.title = `${name} (MIDI CC ${cc}) — Drag vertically, scroll wheel, or double-click to reset`;
-
-      const strokeColor = color === 'amber' ? '#ff9100' : color === 'violet' ? '#b388ff' : '#00e5ff';
-
-      wrapper.innerHTML = `
-        <div class="flex items-center justify-between w-full px-0.5">
-          <span class="text-[9px] font-mono text-slate-500">CC${cc}</span>
-          <span class="knob-val text-[10px] font-mono font-bold text-slate-200">${defaultVal}</span>
-        </div>
-        <div class="relative flex items-center justify-center" style="width:${size}px;height:${size}px;">
-          <svg viewBox="0 0 60 60" class="w-full h-full overflow-visible">
-            <!-- Background Track Arc -->
-            <path d="M 13.5 46.5 A 23 23 0 1 1 46.5 46.5" fill="none" stroke="#1e293b" stroke-width="4.5" stroke-linecap="round" />
-            <!-- Active Value Arc -->
-            <path class="knob-arc" d="" fill="none" stroke="${strokeColor}" stroke-width="4.5" stroke-linecap="round" />
-            <!-- Hardware Cap -->
-            <circle class="knob-cap" cx="30" cy="30" r="17" fill="#131822" stroke="#334155" stroke-width="1.5" />
-            <!-- Indicator Line -->
-            <line class="knob-pointer" x1="30" y1="30" x2="30" y2="15" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" />
-          </svg>
-        </div>
-        <span class="text-[10px] font-medium text-slate-300 text-center leading-tight truncate w-full">${name}</span>
-      `;
-
-      const arc = wrapper.querySelector('.knob-arc');
-      const pointer = wrapper.querySelector('.knob-pointer');
-      const valText = wrapper.querySelector('.knob-val');
-
-      state.knobElements[cc] = { arc, pointer, valText, defaultVal, color, bipolar };
-      updateKnobVisual(cc, state.ccValues[cc] ?? defaultVal);
-
-      // Drag Logic (Mouse + Touch)
-      let startY = 0;
-      let startVal = 0;
-
-      const onPointerMove = (e) => {
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        const deltaY = startY - clientY;
-        const sensitivity = e.shiftKey ? 0.25 : 0.75;
-        const newVal = Math.max(0, Math.min(127, Math.round(startVal + deltaY * sensitivity)));
-        if (newVal !== state.ccValues[cc]) {
-          sendCC(cc, newVal, true);
+      // 8x8 Grid Pad Press (Note On with velocity > 0)
+      if (msgType === 0x90 && data2 > 0) {
+        const coords = lpNoteToGrid(data1);
+        if (coords) {
+          animateVirtualPadPress(coords.row, coords.col, true);
+          handlePadTrigger(coords.row, coords.col);
         }
-      };
-
-      const onPointerUp = () => {
-        window.removeEventListener('mousemove', onPointerMove);
-        window.removeEventListener('mouseup', onPointerUp);
-        window.removeEventListener('touchmove', onPointerMove);
-        window.removeEventListener('touchend', onPointerUp);
-      };
-
-      const onPointerDown = (e) => {
-        e.preventDefault();
-        startY = e.touches ? e.touches[0].clientY : e.clientY;
-        startVal = state.ccValues[cc] ?? defaultVal;
-        window.addEventListener('mousemove', onPointerMove);
-        window.addEventListener('mouseup', onPointerUp);
-        window.addEventListener('touchmove', onPointerMove, { passive: false });
-        window.addEventListener('touchend', onPointerUp);
-      };
-
-      wrapper.addEventListener('mousedown', onPointerDown);
-      wrapper.addEventListener('touchstart', onPointerDown, { passive: false });
-
-      // Mouse Wheel Support
-      wrapper.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const step = e.deltaY < 0 ? 2 : -2;
-        const next = Math.max(0, Math.min(127, (state.ccValues[cc] ?? defaultVal) + step));
-        sendCC(cc, next, true);
-      }, { passive: false });
-
-      // Double-click to reset to default
-      wrapper.addEventListener('dblclick', () => {
-        sendCC(cc, defaultVal, true);
-      });
-
-      return wrapper;
-    }
-
-    function polarToCartesian(cx, cy, r, angleInDegrees) {
-      const rad = (angleInDegrees - 90) * Math.PI / 180.0;
-      return {
-        x: cx + (r * Math.cos(rad)),
-        y: cy + (r * Math.sin(rad))
-      };
-    }
-
-    function describeArc(cx, cy, r, startAngle, endAngle) {
-      if (Math.abs(endAngle - startAngle) < 0.5) return '';
-      const sweep = endAngle > startAngle ? 1 : 0;
-      const start = polarToCartesian(cx, cy, r, startAngle);
-      const end = polarToCartesian(cx, cy, r, endAngle);
-      const largeArcFlag = Math.abs(endAngle - startAngle) <= 180 ? '0' : '1';
-      return `M ${start.x.toFixed(2)} ${start.y.toFixed(2)} A ${r} ${r} 0 ${largeArcFlag} ${sweep} ${end.x.toFixed(2)} ${end.y.toFixed(2)}`;
-    }
-
-    function updateKnobVisual(cc, val) {
-      const item = state.knobElements[cc];
-      if (!item) return;
-
-      const norm = val / 127; // 0 to 1
-      const minAngle = -135;
-      const maxAngle = 135;
-      const currentAngle = minAngle + norm * (maxAngle - minAngle);
-
-      // Update pointer rotation
-      item.pointer.setAttribute('transform', `rotate(${currentAngle.toFixed(1)} 30 30)`);
-
-      // Update arc
-      if (item.bipolar) {
-        item.arc.setAttribute('d', describeArc(30, 30, 23, 0, currentAngle));
-        const signed = val - 64;
-        item.valText.textContent = signed > 0 ? `+${signed}` : `${signed}`;
-      } else {
-        item.arc.setAttribute('d', describeArc(30, 30, 23, minAngle, currentAngle));
-        item.valText.textContent = val;
-      }
-    }
-
-    // =========================================================================
-    // LIVE SVG VISUALIZERS (FILTER & ENVELOPES)
-    // =========================================================================
-    function updateVisualizersForCC(cc) {
-      // Filter CCs: 33 Morph, 34 Cutoff, 35 Resonance, 42 Type
-      if ([33, 34, 35, 42].includes(cc)) {
-        renderFilterVisualizer();
-      }
-      // FEG CCs
-      if ([22, 23, 24, 25].includes(cc)) {
-        state.activeEG = 'FEG';
-        renderEGVisualizer();
-      }
-      // AEG CCs
-      if ([26, 27, 28, 29].includes(cc)) {
-        state.activeEG = 'AEG';
-        renderEGVisualizer();
-      }
-      // MEG CCs
-      if ([43, 44, 45, 46].includes(cc)) {
-        state.activeEG = 'MEG';
-        renderEGVisualizer();
-      }
-    }
-
-    function renderFilterVisualizer() {
-      const cutoff = state.ccValues[34] ?? 100;
-      const res = state.ccValues[35] ?? 15;
-      const morph = state.ccValues[33] ?? 0;
-
-      const cx = 20 + (cutoff / 127) * 210;
-      const peakY = Math.max(6, 42 - (res / 127) * 36);
-      const morphRatio = morph / 127; // 0 = LP, 0.5 = BP, 1 = HP
-
-      const leftFloor = 42 + morphRatio * 34; // Drops down as morph moves toward HP
-      const rightFloor = 76 - morphRatio * 34; // Rises up as morph moves toward HP
-
-      const d = `M 0 ${leftFloor.toFixed(1)} L ${Math.max(5, cx - 18).toFixed(1)} ${leftFloor.toFixed(1)} Q ${cx.toFixed(1)} ${peakY.toFixed(1)} ${Math.min(255, cx + 18).toFixed(1)} ${rightFloor.toFixed(1)} L 260 ${rightFloor.toFixed(1)}`;
-      const fillD = `${d} L 260 80 L 0 80 Z`;
-
-      document.getElementById('filter-curve').setAttribute('d', d);
-      document.getElementById('filter-fill').setAttribute('d', fillD);
-
-      const modeLabel = morph < 35 ? 'LOWPASS' : morph < 92 ? 'BANDPASS / NOTCH' : 'HIGHPASS';
-      document.getElementById('filter-mode-readout').textContent = `${modeLabel} (${morph})`;
-    }
-
-    function renderEGVisualizer() {
-      const labelEl = document.getElementById('active-eg-label');
-      const curveEl = document.getElementById('eg-curve');
-      if (!labelEl || !curveEl) return;
-
-      let a, d, s, r, color;
-      if (state.activeEG === 'AEG') {
-        a = state.ccValues[26]; d = state.ccValues[27]; s = state.ccValues[28]; r = state.ccValues[29];
-        color = '#ff9100';
-      } else if (state.activeEG === 'MEG') {
-        a = state.ccValues[43]; d = state.ccValues[44]; s = state.ccValues[45]; r = state.ccValues[46];
-        color = '#b388ff';
-      } else {
-        a = state.ccValues[22]; d = state.ccValues[23]; s = state.ccValues[24]; r = state.ccValues[25];
-        color = '#00e5ff';
-      }
-
-      labelEl.textContent = state.activeEG;
-      labelEl.style.color = color;
-      curveEl.setAttribute('stroke', color);
-
-      const xA = 4 + (a / 127) * 42;
-      const xD = xA + 6 + (d / 127) * 42;
-      const yS = 28 - (s / 127) * 24;
-      const xS = xD + 22;
-      const xR = Math.min(156, xS + 6 + (r / 127) * 38);
-
-      curveEl.setAttribute('d', `M 4 28 L ${xA.toFixed(1)} 4 L ${xD.toFixed(1)} ${yS.toFixed(1)} L ${xS.toFixed(1)} ${yS.toFixed(1)} L ${xR.toFixed(1)} 28`);
-    }
-
-    // =========================================================================
-    // BUILD ALL UI PANELS & CONTROLS
-    // =========================================================================
-    function buildAllControls() {
-      // Populate MIDI Channels 1-16
-      const chSelect = document.getElementById('midi-channel');
-      for (let i = 1; i <= 16; i++) {
-        const opt = document.createElement('option');
-        opt.value = i - 1;
-        opt.textContent = `${i}`;
-        chSelect.appendChild(opt);
-      }
-      chSelect.addEventListener('change', (e) => {
-        state.channel = parseInt(e.target.value, 10);
-        updateMonitor(`MIDI CHANNEL SET TO ${state.channel + 1}`);
-      });
-
-      // Populate Parameter Knobs into their respective containers
-      COBALT8_PARAMS.forEach((param) => {
-        const container = document.getElementById(`group-${param.group}`);
-        if (container) {
-          const knob = createKnobElement({
-            cc: param.cc,
-            name: param.name,
-            defaultVal: param.default,
-            color: param.color,
-            bipolar: param.bipolar,
-            size: param.group.startsWith('lfo') ? 44 : 48
-          });
-          container.appendChild(knob);
+      } else if (msgType === 0x80 || (msgType === 0x90 && data2 === 0)) {
+        const coords = lpNoteToGrid(data1);
+        if (coords) {
+          animateVirtualPadPress(coords.row, coords.col, false);
         }
-      });
+      }
 
-      // Build 8-Slot Modulation Matrix
-      const modGrid = document.getElementById('mod-matrix-grid');
-      MOD_MATRIX_SLOTS.forEach((slot) => {
-        const card = document.createElement('div');
-        card.className = 'hw-subpanel p-3 space-y-2';
-        card.innerHTML = `
-          <div class="flex items-center justify-between border-b border-borderMetal/70 pb-1.5">
-            <span class="text-xs font-bold text-white">MOD SLOT ${slot.slot}</span>
-            <span class="text-[10px] font-mono text-slate-400">CC ${slot.srcCC}/${slot.dstCC}/${slot.depCC}</span>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5 place-items-center slot-knobs"></div>
-        `;
-        const knobHolder = card.querySelector('.slot-knobs');
-        knobHolder.appendChild(createKnobElement({ cc: slot.srcCC, name: 'Source', defaultVal: 0, color: 'cyan', size: 44 }));
-        knobHolder.appendChild(createKnobElement({ cc: slot.dstCC, name: 'Dest', defaultVal: 0, color: 'amber', size: 44 }));
-        knobHolder.appendChild(createKnobElement({ cc: slot.depCC, name: 'Depth', defaultVal: 64, color: 'violet', bipolar: true, size: 44 }));
-        modGrid.appendChild(card);
-      });
-
-      // Hovering over an EG card switches the live envelope curve preview
-      document.querySelectorAll('[data-eg-preview]').forEach((el) => {
-        el.addEventListener('mouseenter', () => {
-          state.activeEG = el.getAttribute('data-eg-preview');
-          renderEGVisualizer();
-        });
-      });
-
-      renderFilterVisualizer();
-      renderEGVisualizer();
-    }
-
-    // =========================================================================
-    // VIRTUAL X/Y JOYSTICK & MINI AUDITION KEYBOARD
-    // =========================================================================
-    function initJoystick() {
-      const pad = document.getElementById('joystick-pad');
-      const puck = document.getElementById('joystick-puck');
-      const springCheckbox = document.getElementById('joystick-spring');
-      let dragging = false;
-
-      const updateJoystick = (clientX, clientY) => {
-        const rect = pad.getBoundingClientRect();
-        let nx = ((clientX - rect.left) / rect.width) * 2 - 1; // -1 to +1
-        let ny = -(((clientY - rect.top) / rect.height) * 2 - 1); // -1 to +1 (up is +1)
-
-        nx = Math.max(-1, Math.min(1, nx));
-        ny = Math.max(-1, Math.min(1, ny));
-
-        const px = ((nx + 1) / 2) * (rect.width - 28);
-        const py = ((-ny + 1) / 2) * (rect.height - 28);
-        puck.style.left = `${px}px`;
-        puck.style.top = `${py}px`;
-
-        // Map to COBALT8M Joystick CCs: X+ (116), X- (117), Y+ ModWheel (1), Y- (118)
-        const xPlus = nx > 0 ? Math.round(nx * 127) : 0;
-        const xMinus = nx < 0 ? Math.round(-nx * 127) : 0;
-        const yPlus = ny > 0 ? Math.round(ny * 127) : 0;
-        const yMinus = ny < 0 ? Math.round(-ny * 127) : 0;
-
-        if (xPlus !== state.ccValues[116]) sendCC(116, xPlus);
-        if (xMinus !== state.ccValues[117]) sendCC(117, xMinus);
-        if (yPlus !== state.ccValues[1]) sendCC(1, yPlus);
-        if (yMinus !== state.ccValues[118]) sendCC(118, yMinus);
-      };
-
-      const resetJoystick = () => {
-        const rect = pad.getBoundingClientRect();
-        puck.style.left = `${rect.width / 2 - 14}px`;
-        puck.style.top = `${rect.height / 2 - 14}px`;
-        sendCC(116, 0);
-        sendCC(117, 0);
-        sendCC(1, 0);
-        sendCC(118, 0);
-      };
-
-      pad.addEventListener('mousedown', (e) => {
-        dragging = true;
-        updateJoystick(e.clientX, e.clientY);
-      });
-      window.addEventListener('mousemove', (e) => {
-        if (dragging) updateJoystick(e.clientX, e.clientY);
-      });
-      window.addEventListener('mouseup', () => {
-        if (dragging) {
-          dragging = false;
-          if (springCheckbox.checked) resetJoystick();
-        }
-      });
-
-      pad.addEventListener('touchstart', (e) => {
-        e.preventDefault();
-        dragging = true;
-        updateJoystick(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: false });
-      pad.addEventListener('touchmove', (e) => {
-        e.preventDefault();
-        if (dragging) updateJoystick(e.touches[0].clientX, e.touches[0].clientY);
-      }, { passive: false });
-      pad.addEventListener('touchend', () => {
-        dragging = false;
-        if (springCheckbox.checked) resetJoystick();
-      });
-    }
-
-    function initMiniKeyboard() {
-      const kbd = document.getElementById('mini-keyboard');
-      // 2 Octaves (24 semitones: C to B x2)
-      const notesPattern = [
-        { semi: 0, black: false }, { semi: 1, black: true },
-        { semi: 2, black: false }, { semi: 3, black: true },
-        { semi: 4, black: false },
-        { semi: 5, black: false }, { semi: 6, black: true },
-        { semi: 7, black: false }, { semi: 8, black: true },
-        { semi: 9, black: false }, { semi: 10, black: true },
-        { semi: 11, black: false },
-        { semi: 12, black: false }, { semi: 13, black: true },
-        { semi: 14, black: false }, { semi: 15, black: true },
-        { semi: 16, black: false },
-        { semi: 17, black: false }, { semi: 18, black: true },
-        { semi: 19, black: false }, { semi: 20, black: true },
-        { semi: 21, black: false }, { semi: 22, black: true },
-        { semi: 23, black: false }
-      ];
-
-      const whiteKeys = notesPattern.filter(n => !n.black);
-      const whiteWidthPct = 100 / whiteKeys.length;
-      let whiteIndex = 0;
-
-      notesPattern.forEach((n) => {
-        const key = document.createElement('div');
-        if (!n.black) {
-          key.className = 'piano-white h-full cursor-pointer';
-          key.style.width = `${whiteWidthPct}%`;
-          whiteIndex++;
-        } else {
-          key.className = 'piano-black h-[60%] absolute top-0 cursor-pointer';
-          key.style.width = `${whiteWidthPct * 0.62}%`;
-          key.style.left = `${(whiteIndex * whiteWidthPct) - (whiteWidthPct * 0.31)}%`;
+      // Top Control Row (CC 91..98) & Right Scene/Row Stop Column (CC 89..19)
+      if (msgType === 0xB0 && data2 > 0) {
+        const topIdx = TOP_CCS.indexOf(data1);
+        if (topIdx !== -1) {
+          handleTopControlPress(topIdx);
+          return;
         }
 
-        const triggerOn = (e) => {
-          e.preventDefault();
-          const noteNum = state.baseOctave + n.semi;
-          const vel = parseInt(document.getElementById('kbd-velocity').value, 10);
-          key.classList.add('active');
-          sendNoteOn(noteNum, vel);
-        };
-        const triggerOff = () => {
-          if (!key.classList.contains('active')) return;
-          const noteNum = state.baseOctave + n.semi;
-          key.classList.remove('active');
-          sendNoteOff(noteNum);
-        };
-
-        key.addEventListener('mousedown', triggerOn);
-        key.addEventListener('mouseup', triggerOff);
-        key.addEventListener('mouseleave', triggerOff);
-        key.addEventListener('touchstart', triggerOn, { passive: false });
-        key.addEventListener('touchend', triggerOff);
-
-        kbd.appendChild(key);
-      });
-
-      // Octave Shift & Velocity Readout
-      const updateOctLabel = () => {
-        const oct = Math.floor(state.baseOctave / 12) - 1;
-        document.getElementById('kbd-octave-display').textContent = `C${oct}`;
-      };
-      document.getElementById('btn-oct-down').addEventListener('click', () => {
-        state.baseOctave = Math.max(12, state.baseOctave - 12);
-        updateOctLabel();
-      });
-      document.getElementById('btn-oct-up').addEventListener('click', () => {
-        state.baseOctave = Math.min(84, state.baseOctave + 12);
-        updateOctLabel();
-      });
-      document.getElementById('kbd-velocity').addEventListener('input', (e) => {
-        document.getElementById('kbd-vel-val').textContent = e.target.value;
-      });
-
-      // Sustain Toggle
-      const sustainBtn = document.getElementById('btn-sustain-hold');
-      sustainBtn.addEventListener('click', () => {
-        state.sustainOn = !state.sustainOn;
-        const val = state.sustainOn ? 127 : 0;
-        sendCC(64, val, true);
-        sustainBtn.textContent = `SUSTAIN (CC 64): ${state.sustainOn ? 'ON' : 'OFF'}`;
-        sustainBtn.classList.toggle('border-amberGlow', state.sustainOn);
-        sustainBtn.classList.toggle('text-amberGlow', state.sustainOn);
-      });
+        // Right-side column buttons: 89, 79, 69, 59, 49, 39, 29, 19
+        if (data1 % 10 === 9 && data1 >= 19 && data1 <= 89) {
+          const row = 8 - Math.floor(data1 / 10);
+          if (row >= 0 && row < 8) {
+            handleRightButtonPress(row);
+          }
+        }
+      }
     }
 
-    // =========================================================================
-    // PATCH MANAGEMENT, DIN-SAFE DUMP & ALIEN MUTATOR
-    // =========================================================================
-    async function sendFullPatchDump() {
-      if (!state.midiOut) {
-        showToast('Connect a MIDI Output port first to sync CCs.', 'error');
+    /**
+     * ==========================================================================
+     * 7. CLIP LAUNCHING, SCENE LAUNCHING & TOP/RIGHT HARDWARE ACTIONS
+     * ==========================================================================
+     */
+    function handlePadTrigger(row, col) {
+      // Ensure Web Audio unlocked on user interaction
+      internalSynth.ensureContext();
+
+      if (state.viewMode === 'STEPS') {
+        // In Step Mode on Launchpad: Rows 0..1 toggle steps 0..15 of selected clip; Row 7 selects active Synth Row
+        if (row === 0 || row === 1) {
+          const stepIdx = row * 8 + col;
+          toggleClipStep(state.selectedRow, state.selectedClip, stepIdx);
+          refreshAllHardwareLeds();
+          renderStepEditor();
+        } else if (row === 7) {
+          selectClipForInspection(col, state.selectedClip);
+          refreshAllHardwareLeds();
+        }
         return;
       }
-      const entries = Object.entries(state.ccValues);
-      showToast(`Syncing ${entries.length} CCs over 5-pin DIN...`, 'info');
 
-      for (const [ccStr, val] of entries) {
-        const cc = parseInt(ccStr, 10);
-        // Skip system reset / panic CCs during patch dump
-        if ([120, 121, 123, 124, 125].includes(cc)) continue;
-        sendCC(cc, val, false);
-        // 5ms pacing prevents 31.25 kbps 5-pin MIDI DIN buffer overflow
-        await new Promise(r => setTimeout(r, 5));
+      // CLIP LAUNCH MATRIX MODE
+      const track = state.tracks[row];
+      selectClipForInspection(row, col);
+
+      // If clicking the currently playing clip -> queue or execute STOP for this row
+      if (track.activeClip === col && track.queuedClip === null) {
+        if (!state.isPlaying || state.quantizeBars === 0) {
+          stopTrackImmediate(row);
+        } else {
+          track.queuedClip = 'STOP';
+        }
+      } else {
+        // Launch this clip on this row's assigned MIDI synth target!
+        if (!state.isPlaying) {
+          // Auto-start master transport immediately on first clip launch!
+          track.activeClip = col;
+          track.queuedClip = null;
+          startTransport();
+        } else if (state.quantizeBars === 0) {
+          silenceTrackNotes(row);
+          track.activeClip = col;
+          track.queuedClip = null;
+        } else {
+          track.queuedClip = col;
+        }
       }
-      showToast('Full patch synced to COBALT8M!', 'success');
+
+      renderMatrixUI();
+      refreshAllHardwareLeds();
     }
 
-    function alienMutate() {
-      // Randomizes core synthesis parameters while keeping Master Volume & Pitch safe
-      const synthCCs = [
-        62, 16, 19, 63, 17, 20, 18, 9, // Oscillators & Mix
-        34, 35, 33, 42,                // Filter
-        22, 23, 24, 25, 32,            // FEG
-        26, 27, 28, 29,                // AEG
-        43, 44, 45, 46, 49,            // MEG
-        36, 37, 39, 47, 48, 50, 3, 13, 21, // LFOs 1-3
-        73, 41                         // FX Amount & Delay Mode
-      ];
-
-      synthCCs.forEach((cc) => {
-        let val = Math.floor(Math.random() * 128);
-        // Keep AEG attack & sustain playable
-        if (cc === 26) val = Math.floor(Math.random() * 45);
-        if (cc === 28) val = 45 + Math.floor(Math.random() * 82);
-        if (cc === 34) val = 28 + Math.floor(Math.random() * 95);
-        state.ccValues[cc] = val;
-        updateKnobVisual(cc, val);
-      });
-
-      renderFilterVisualizer();
-      renderEGVisualizer();
-      sendFullPatchDump();
-      showToast('👽 Alien patch generated & transmitted!', 'success');
-    }
-
-    function initPatch() {
-      COBALT8_PARAMS.forEach(p => {
-        state.ccValues[p.cc] = p.default;
-        updateKnobVisual(p.cc, p.default);
-      });
-      MOD_MATRIX_SLOTS.forEach(s => {
-        state.ccValues[s.srcCC] = 0;
-        state.ccValues[s.dstCC] = 0;
-        state.ccValues[s.depCC] = 64;
-        updateKnobVisual(s.srcCC, 0);
-        updateKnobVisual(s.dstCC, 0);
-        updateKnobVisual(s.depCC, 64);
-      });
-      renderFilterVisualizer();
-      renderEGVisualizer();
-      sendFullPatchDump();
-    }
-
-    // LocalStorage & JSON Patch Import/Export
-    function loadSavedPatchesFromStorage() {
-      try {
-        const raw = localStorage.getItem('cobalt8m_web_patches');
-        state.savedPatches = raw ? JSON.parse(raw) : {};
-      } catch {
-        state.savedPatches = {};
+    // Launch an entire vertical Scene column (col 0..7) across ALL 8 synth rows at once
+    function launchVerticalScene(col) {
+      internalSynth.ensureContext();
+      for (let r = 0; r < 8; r++) {
+        const track = state.tracks[r];
+        if (!state.isPlaying || state.quantizeBars === 0) {
+          silenceTrackNotes(r);
+          track.activeClip = col;
+          track.queuedClip = null;
+        } else {
+          track.queuedClip = col;
+        }
       }
-      refreshPatchDropdown();
+      if (!state.isPlaying) {
+        startTransport();
+      }
+      updateToast(`Launched Scene ${col + 1} across all 8 Synth Rows!`);
+      renderMatrixUI();
+      refreshAllHardwareLeds();
     }
 
-    function refreshPatchDropdown() {
-      const sel = document.getElementById('patch-preset-select');
-      sel.innerHTML = '<option value="">-- Saved Patches --</option>';
-      Object.keys(state.savedPatches).sort().forEach(name => {
-        const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        sel.appendChild(opt);
+    // Right-Side Column Button (CC 89..19): Stops that synth row (or unmutes if muted)
+    function handleRightButtonPress(row) {
+      const track = state.tracks[row];
+      if (track.activeClip !== null || track.queuedClip !== null) {
+        stopTrackImmediate(row);
+        updateToast(`Stopped ${track.name}`);
+      } else {
+        track.muted = !track.muted;
+        updateToast(`${track.name}: ${track.muted ? 'MUTED' : 'UNMUTED'}`);
+      }
+      renderMatrixUI();
+      refreshAllHardwareLeds();
+    }
+
+    // Top Row Buttons (CC 91..98)
+    function handleTopControlPress(idx) {
+      switch (idx) {
+        case 0: // CC 91: BPM -5
+          setBpm(state.bpm - 5);
+          break;
+        case 1: // CC 92: BPM +5
+          setBpm(state.bpm + 5);
+          break;
+        case 2: // CC 93: Select Prev Synth Row
+          selectClipForInspection((state.selectedRow + 7) % 8, state.selectedClip);
+          refreshAllHardwareLeds();
+          break;
+        case 3: // CC 94: Select Next Synth Row
+          selectClipForInspection((state.selectedRow + 1) % 8, state.selectedClip);
+          refreshAllHardwareLeds();
+          break;
+        case 4: // CC 95: Toggle 8x8 Clip Matrix vs Step Editor on Launchpad
+          toggleViewMode();
+          break;
+        case 5: // CC 96: Cycle Quantization (1 Bar -> 1 Beat -> Instant)
+          cycleQuantization();
+          break;
+        case 6: // CC 97: Global Play / Stop Transport
+          togglePlayTransport();
+          break;
+        case 7: // CC 98: Panic / Stop All Sequences
+          stopAllSequences();
+          break;
+      }
+    }
+
+    function stopTrackImmediate(row) {
+      const track = state.tracks[row];
+      silenceTrackNotes(row);
+      track.activeClip = null;
+      track.queuedClip = null;
+    }
+
+    function stopAllSequences() {
+      for (let r = 0; r < 8; r++) {
+        stopTrackImmediate(r);
+      }
+      stopTransport();
+      sendAllNotesOffEverywhere();
+      updateToast('PANIC STOP: All sequences halted & MIDI CC 123 (All Notes Off) sent.');
+      renderMatrixUI();
+      refreshAllHardwareLeds();
+    }
+
+    /**
+     * ==========================================================================
+     * 8. HIGH-PRECISION LOOKAHEAD SEQUENCER & MIDI ROUTER ENGINE
+     * ==========================================================================
+     */
+    let schedulerTimer = null;
+    let nextStepTime = 0;
+    let midiClockTimer = null;
+
+    function getStepDurationSec() {
+      // 16th note duration in seconds = (60 / BPM) / 4
+      return (60.0 / state.bpm) / 4.0;
+    }
+
+    function startTransport() {
+      if (state.isPlaying) return;
+      internalSynth.ensureContext();
+      state.isPlaying = true;
+      state.currentStep = 0;
+      state.beatCount = 0;
+      nextStepTime = internalSynth.ctx.currentTime + 0.03;
+
+      if (state.midiClockEnabled) {
+        broadcastMidiRealtime(0xFA); // MIDI Start
+        startMidiClockPulse();
+      }
+
+      schedulerTimer = setInterval(schedulerTick, 20);
+      updatePlayButtonUI();
+      refreshAllHardwareLeds();
+    }
+
+    function stopTransport() {
+      state.isPlaying = false;
+      if (schedulerTimer) {
+        clearInterval(schedulerTimer);
+        schedulerTimer = null;
+      }
+      if (midiClockTimer) {
+        clearInterval(midiClockTimer);
+        midiClockTimer = null;
+      }
+      if (state.midiClockEnabled) {
+        broadcastMidiRealtime(0xFC); // MIDI Stop
+      }
+      for (let r = 0; r < 8; r++) {
+        silenceTrackNotes(r);
+      }
+      updatePlayButtonUI();
+      updateBeatLeds(-1);
+      refreshAllHardwareLeds();
+    }
+
+    function togglePlayTransport() {
+      if (state.isPlaying) {
+        stopTransport();
+      } else {
+        // If no clips are active yet, automatically arm Clip 1 on Row 1 & Row 4 so Play makes music immediately!
+        const anyActive = state.tracks.some(t => t.activeClip !== null || t.queuedClip !== null);
+        if (!anyActive) {
+          state.tracks[0].activeClip = 0;
+          state.tracks[3].activeClip = 0;
+          state.tracks[4].activeClip = 0;
+          renderMatrixUI();
+        }
+        startTransport();
+      }
+    }
+
+    function startMidiClockPulse() {
+      if (midiClockTimer) clearInterval(midiClockTimer);
+      // 24 PPQN (Pulses Per Quarter Note)
+      const pulseMs = (60000 / state.bpm) / 24;
+      midiClockTimer = setInterval(() => {
+        if (state.isPlaying && state.midiClockEnabled) {
+          broadcastMidiRealtime(0xF8);
+        }
+      }, pulseMs);
+    }
+
+    function broadcastMidiRealtime(byte) {
+      const sentIds = new Set();
+      state.tracks.forEach(t => {
+        const out = resolveTrackMidiOutput(t);
+        if (out && !sentIds.has(out.id)) {
+          sentIds.add(out.id);
+          try { out.send([byte]); } catch (e) {}
+        }
       });
     }
 
-    function applyPatchData(ccMap, patchName = 'Loaded Patch') {
-      Object.entries(ccMap).forEach(([ccStr, val]) => {
-        const cc = parseInt(ccStr, 10);
-        state.ccValues[cc] = val;
-        updateKnobVisual(cc, val);
-      });
-      renderFilterVisualizer();
-      renderEGVisualizer();
-      sendFullPatchDump();
-      showToast(`Loaded "${patchName}"`, 'success');
+    function schedulerTick() {
+      if (!state.isPlaying || !internalSynth.ctx) return;
+      const lookahead = 0.08; // 80ms lookahead
+
+      while (nextStepTime < internalSynth.ctx.currentTime + lookahead) {
+        processStep(state.currentStep, nextStepTime);
+        nextStepTime += getStepDurationSec();
+        state.currentStep = (state.currentStep + 1) % 16;
+      }
     }
 
-    // =========================================================================
-    // UI TABS, BUTTON LISTENERS & TOAST NOTIFICATIONS
-    // =========================================================================
-    function showToast(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const borderCol = type === 'error' ? 'border-rose-500 text-rose-200' :
-                        type === 'success' ? 'border-cyanGlow text-cyanGlow' :
-                        'border-amberGlow text-amberGlow';
-      toast.className = `bg-panel/95 backdrop-blur border ${borderCol} px-3.5 py-2 rounded-lg shadow-xl text-xs font-medium transition-opacity duration-300`;
-      toast.textContent = message;
-      container.appendChild(toast);
+    function processStep(stepIdx, audioTime) {
+      // 1. Check Quantized Clip Launch/Stop Boundaries
+      // quantizeBars === 4 means every 16 steps (1 Bar); quantizeBars === 1 means every 4 steps (1 Beat)
+      const quantSteps = state.quantizeBars === 4 ? 16 : (state.quantizeBars === 1 ? 4 : 1);
+      let stateChanged = false;
+
+      if (stepIdx % quantSteps === 0) {
+        for (let r = 0; r < 8; r++) {
+          const track = state.tracks[r];
+          if (track.queuedClip !== null) {
+            silenceTrackNotes(r);
+            if (track.queuedClip === 'STOP') {
+              track.activeClip = null;
+            } else {
+              track.activeClip = track.queuedClip;
+            }
+            track.queuedClip = null;
+            stateChanged = true;
+          }
+        }
+      }
+
+      // 2. Trigger Notes for Each Active Synth Row
+      const stepDur = getStepDurationSec();
+      const stepHitRows = {};
+
+      for (let r = 0; r < 8; r++) {
+        const track = state.tracks[r];
+        if (track.muted || track.activeClip === null) continue;
+
+        const clip = state.clips[r][track.activeClip];
+        const stepData = clip.steps[stepIdx];
+
+        if (stepData && stepData.note !== null) {
+          const finalNote = Math.max(0, Math.min(127, stepData.note + clip.octaveShift));
+          const velocity = stepData.vel || 100;
+          const gateSec = stepDur * (clip.gate || 0.55);
+
+          stepHitRows[r] = true;
+          dispatchNoteToTrackTarget(track, finalNote, velocity, gateSec);
+        }
+      }
+
+      // 3. Schedule UI & Hardware Launchpad LED Pulse synchronized with step
+      const delayMs = Math.max(0, (audioTime - internalSynth.ctx.currentTime) * 1000);
       setTimeout(() => {
-        toast.style.opacity = '0';
-        setTimeout(() => toast.remove(), 300);
-      }, 2800);
+        if (!state.isPlaying) return;
+        if (stateChanged) renderMatrixUI();
+        if (stepIdx % 4 === 0) {
+          updateBeatLeds(Math.floor(stepIdx / 4));
+        }
+        animateActivePadHits(stepHitRows);
+        refreshAllHardwareLeds(stepHitRows);
+        highlightStepPlayhead(stepIdx);
+      }, delayMs);
     }
 
-    function bindEvents() {
-      // Tab switching
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.tab-btn').forEach(b => {
-            b.classList.remove('active', 'bg-cyanGlow/20', 'text-cyanGlow', 'border-cyanGlow/40');
-            b.classList.add('text-slate-400', 'border-transparent');
-          });
-          btn.classList.add('active', 'bg-cyanGlow/20', 'text-cyanGlow', 'border-cyanGlow/40');
-          btn.classList.remove('text-slate-400', 'border-transparent');
+    // Resolve external Web MIDI Output object for a given row
+    function resolveTrackMidiOutput(track) {
+      if (!track.targetPortId || track.targetPortId === 'INTERNAL') return null;
+      const cleanId = track.targetPortId.startsWith('BOTH:')
+        ? track.targetPortId.slice(5)
+        : track.targetPortId;
+      return state.externalOutputs.find(o => o.id === cleanId) || null;
+    }
 
-          const target = btn.getAttribute('data-tab');
-          document.querySelectorAll('.tab-content').forEach(sec => sec.classList.add('hidden'));
-          document.getElementById(`tab-${target}`).classList.remove('hidden');
+    // Dispatch Note On + Scheduled Note Off to the Row's Selected Target (External MIDI, Internal Synth, or Both)
+    function dispatchNoteToTrackTarget(track, midiNote, velocity, gateSec) {
+      const useInternal = track.targetPortId === 'INTERNAL' || track.targetPortId.startsWith('BOTH:');
+      const extOut = resolveTrackMidiOutput(track);
+      const chIndex = Math.max(0, Math.min(15, track.channel - 1));
+
+      if (useInternal) {
+        internalSynth.triggerNote(track.theme.internalVoice, midiNote, velocity, gateSec);
+      }
+
+      if (extOut && extOut.state === 'connected') {
+        try {
+          // If this note is already ringing on this track, re-trigger cleanly
+          if (track.activeNotes.has(midiNote)) {
+            extOut.send([0x80 | chIndex, midiNote, 0]);
+          }
+          extOut.send([0x90 | chIndex, midiNote, velocity]);
+          track.activeNotes.add(midiNote);
+
+          setTimeout(() => {
+            try {
+              if (extOut.state === 'connected') {
+                extOut.send([0x80 | chIndex, midiNote, 0]);
+              }
+              track.activeNotes.delete(midiNote);
+            } catch (e) {}
+          }, gateSec * 1000);
+        } catch (err) {
+          console.warn('MIDI Note send error:', err);
+        }
+      }
+    }
+
+    function silenceTrackNotes(row) {
+      const track = state.tracks[row];
+      const extOut = resolveTrackMidiOutput(track);
+      const chIndex = Math.max(0, Math.min(15, track.channel - 1));
+      if (extOut && extOut.state === 'connected') {
+        track.activeNotes.forEach(note => {
+          try { extOut.send([0x80 | chIndex, note, 0]); } catch (e) {}
         });
+        // Also send CC 123 All Notes Off on that row's channel
+        try { extOut.send([0xB0 | chIndex, 123, 0]); } catch (e) {}
+      }
+      track.activeNotes.clear();
+    }
+
+    function sendAllNotesOffEverywhere() {
+      state.externalOutputs.forEach(out => {
+        if (out.state === 'connected') {
+          for (let ch = 0; ch < 16; ch++) {
+            try { out.send([0xB0 | ch, 123, 0]); } catch (e) {}
+          }
+        }
       });
+    }
 
-      // MIDI Port Selectors
-      document.getElementById('midi-out-select').addEventListener('change', (e) => selectMIDIOut(e.target.value));
-      document.getElementById('midi-in-select').addEventListener('change', (e) => selectMIDIIn(e.target.value));
-      document.getElementById('btn-rescan-midi').addEventListener('click', initWebMIDI);
+    /**
+     * ==========================================================================
+     * 9. UI RENDERING & INTERACTIVE CONTROLS
+     * ==========================================================================
+     */
+    function renderSceneHeaderAndTopButtons() {
+      const sceneRow = document.getElementById('sceneHeaderRow');
+      sceneRow.innerHTML = '';
+      for (let c = 0; c < 8; c++) {
+        const btn = document.createElement('button');
+        btn.className = 'ink-pill gloss-top py-1.5 px-1 bg-[#32183d] hover:bg-[#ff4d94] hover:text-[#09030b] text-[#fff2f8] font-mono-tech text-[11px] sm:text-xs font-extrabold text-center truncate';
+        btn.textContent = `SCN ${c + 1}`;
+        btn.title = `Launch Column ${c + 1} across all 8 Synth Rows simultaneously`;
+        btn.onclick = () => launchVerticalScene(c);
+        sceneRow.appendChild(btn);
+      }
 
-      // Patch Toolbar Buttons
-      document.getElementById('btn-send-dump').addEventListener('click', sendFullPatchDump);
-      document.getElementById('btn-alien-mutate').addEventListener('click', alienMutate);
-      document.getElementById('btn-init-patch').addEventListener('click', initPatch);
-
-      // MIDI Panic
-      document.getElementById('btn-panic').addEventListener('click', () => {
-        sendCC(123, 0);
-        sendCC(120, 0);
-        showToast('MIDI Panic sent (CC 123 & CC 120)', 'info');
+      const topRow = document.getElementById('mk3TopButtonsRow');
+      topRow.innerHTML = '';
+      TOP_LABELS.forEach((lbl, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'lp-ctrl-btn py-1.5 px-1 bg-[#201028] text-[#e4c6f0] hover:bg-[#b87aff] hover:text-[#09030b] font-mono-tech text-[10px] truncate';
+        btn.textContent = lbl;
+        btn.title = `Launchpad MK3 Top CC ${TOP_CCS[idx]} (${lbl})`;
+        btn.onclick = () => handleTopControlPress(idx);
+        topRow.appendChild(btn);
       });
+    }
 
-      // Save Patch to LocalStorage
-      document.getElementById('btn-save-patch').addEventListener('click', () => {
-        const defaultName = `Alien Patch ${Object.keys(state.savedPatches).length + 1}`;
-        // Inline modal-free prompt fallback using custom input dialog
-        const name = window.prompt('Enter patch name to save in browser:', defaultName);
-        if (!name) return;
-        state.savedPatches[name] = { ...state.ccValues };
-        localStorage.setItem('cobalt8m_web_patches', JSON.stringify(state.savedPatches));
-        refreshPatchDropdown();
-        document.getElementById('patch-preset-select').value = name;
-        showToast(`Saved "${name}" to browser storage`, 'success');
+    function renderMatrixUI() {
+      const container = document.getElementById('matrixRowsContainer');
+      container.innerHTML = '';
+
+      for (let r = 0; r < 8; r++) {
+        const track = state.tracks[r];
+        const isRowSelected = state.selectedRow === r;
+
+        const rowEl = document.createElement('div');
+        rowEl.className = `grid grid-cols-1 lg:grid-cols-[340px_1fr_56px] gap-2.5 sm:gap-3 items-center p-2 rounded-2xl border-2 transition-colors ${
+          isRowSelected ? 'bg-[#2c1536] border-[#ffe066]' : 'bg-[#1a0c21] border-[#09030b]'
+        }`;
+
+        // LEFT COLUMN: PER-ROW SYNTH TARGET ROUTER & CHANNEL SELECTOR
+        const leftPanel = document.createElement('div');
+        leftPanel.className = 'flex flex-col gap-1.5 bg-[#130718] p-2 rounded-xl border-2 border-[#09030b]';
+
+        // Row Header: Track Name + Mute + Edit Badge
+        const topLine = document.createElement('div');
+        topLine.className = 'flex items-center justify-between gap-1.5';
+
+        const titleBtn = document.createElement('button');
+        titleBtn.className = 'flex items-center gap-1.5 text-left font-extrabold text-xs sm:text-sm truncate';
+        titleBtn.style.color = track.theme.hex;
+        titleBtn.innerHTML = `<span class="w-3 h-3 rounded-full border-2 border-[#09030b] inline-block shrink-0" style="background:${track.theme.hex}"></span><span>${track.name}</span>`;
+        titleBtn.onclick = () => {
+          selectClipForInspection(r, track.activeClip !== null ? track.activeClip : state.selectedClip);
+        };
+
+        const rowActions = document.createElement('div');
+        rowActions.className = 'flex items-center gap-1 shrink-0';
+
+        const muteBtn = document.createElement('button');
+        muteBtn.className = `px-2 py-0.5 rounded-full border-2 border-[#09030b] font-mono-tech text-[10px] font-extrabold ${
+          track.muted ? 'bg-[#ff2a55] text-white' : 'bg-[#2a1433] text-[#e4c6f0]'
+        }`;
+        muteBtn.textContent = track.muted ? 'MUTED' : 'MUTE';
+        muteBtn.onclick = () => {
+          track.muted = !track.muted;
+          if (track.muted) silenceTrackNotes(r);
+          renderMatrixUI();
+          refreshAllHardwareLeds();
+        };
+
+        rowActions.appendChild(muteBtn);
+        topLine.appendChild(titleBtn);
+        topLine.appendChild(rowActions);
+
+        // Bottom Line: Selectable MIDI Output Target + MIDI Channel (1..16)
+        const bottomLine = document.createElement('div');
+        bottomLine.className = 'grid grid-cols-[1fr_74px] gap-1.5';
+
+        const targetSelect = document.createElement('select');
+        targetSelect.className = 'kawaii-select w-full';
+        targetSelect.dataset.rowTarget = r;
+        targetSelect.title = `Select MIDI Synth Output Target for ${track.name}`;
+        populateTargetOptions(targetSelect, track.targetPortId, track.theme.internalVoice);
+        targetSelect.onchange = (e) => {
+          silenceTrackNotes(r);
+          track.targetPortId = e.target.value;
+          updateToast(`${track.name} routed to ${e.target.options[e.target.selectedIndex].text}`);
+        };
+
+        const chSelect = document.createElement('select');
+        chSelect.className = 'kawaii-select w-full';
+        chSelect.title = `Select MIDI Channel (1–16) for ${track.name}`;
+        for (let ch = 1; ch <= 16; ch++) {
+          const opt = document.createElement('option');
+          opt.value = ch;
+          opt.textContent = `CH ${ch}`;
+          if (ch === track.channel) opt.selected = true;
+          chSelect.appendChild(opt);
+        }
+        chSelect.onchange = (e) => {
+          silenceTrackNotes(r);
+          track.channel = parseInt(e.target.value, 10);
+        };
+
+        bottomLine.appendChild(targetSelect);
+        bottomLine.appendChild(chSelect);
+
+        leftPanel.appendChild(topLine);
+        leftPanel.appendChild(bottomLine);
+
+        // CENTER COLUMN: 8×8 VIRTUAL LAUNCHPAD MINI MK3 PADS FOR THIS ROW
+        const padsGrid = document.createElement('div');
+        padsGrid.className = 'grid grid-cols-8 gap-1.5 sm:gap-2';
+
+        for (let c = 0; c < 8; c++) {
+          const pad = document.createElement('button');
+          pad.id = `vpad-${r}-${c}`;
+          const isPlayingClip = track.activeClip === c;
+          const isQueuedClip = track.queuedClip === c;
+          const isSelectedForEdit = state.selectedRow === r && state.selectedClip === c;
+          const clip = state.clips[r][c];
+          const firstNote = clip.steps.find(s => s.note !== null);
+
+          pad.className = `lp-pad ${isQueuedClip ? 'pad-queued' : ''}`;
+          pad.style.backgroundColor = isPlayingClip ? track.theme.hex : track.theme.dimHex;
+          pad.style.color = isPlayingClip ? '#09030b' : '#fff2f8';
+          if (isSelectedForEdit) {
+            pad.style.outline = '2.5px solid #ffe066';
+            pad.style.outlineOffset = '1px';
+          }
+
+          const lpNote = gridToLpNote(r, c);
+          pad.title = `${track.name} | Clip ${c + 1} (MK3 Note ${lpNote})`;
+
+          pad.innerHTML = `
+            <span class="text-[10px] sm:text-xs font-mono-tech font-extrabold leading-none">${isPlayingClip ? '▶' : (c + 1)}</span>
+            <span class="text-[9px] font-mono-tech opacity-80 mt-0.5 hidden sm:block">${firstNote ? midiToNoteName(firstNote.note) : '---'}</span>
+          `;
+
+          pad.onclick = () => handlePadTrigger(r, c);
+          padsGrid.appendChild(pad);
+        }
+
+        // RIGHT COLUMN: LAUNCHPAD MK3 RIGHT SCENE/STOP BUTTON (CC 89..19)
+        const rightCol = document.createElement('div');
+        rightCol.className = 'flex items-center justify-center';
+        const stopBtn = document.createElement('button');
+        const isActive = track.activeClip !== null || track.queuedClip !== null;
+        stopBtn.className = 'lp-ctrl-btn w-full lg:w-11 h-9 lg:h-11 font-mono-tech text-[10px]';
+        stopBtn.style.backgroundColor = isActive ? track.theme.hex : '#24112c';
+        stopBtn.style.color = isActive ? '#09030b' : '#b87aff';
+        stopBtn.textContent = isActive ? '■' : '●';
+        stopBtn.title = `MK3 Right Button (CC ${rowToRightCc(r)}): Stop Row ${r + 1}`;
+        stopBtn.onclick = () => handleRightButtonPress(r);
+        rightCol.appendChild(stopBtn);
+
+        rowEl.appendChild(leftPanel);
+        rowEl.appendChild(padsGrid);
+        rowEl.appendChild(rightCol);
+        container.appendChild(rowEl);
+      }
+    }
+
+    function populateTargetOptions(selectEl, selectedValue, internalVoice) {
+      selectEl.innerHTML = '';
+
+      const optInternal = document.createElement('option');
+      optInternal.value = 'INTERNAL';
+      optInternal.textContent = `★ Sugar-Synth (${internalVoice.toUpperCase()})`;
+      if (selectedValue === 'INTERNAL') optInternal.selected = true;
+      selectEl.appendChild(optInternal);
+
+      state.externalOutputs.forEach(out => {
+        const optExt = document.createElement('option');
+        optExt.value = out.id;
+        optExt.textContent = `MIDI: ${out.name}`;
+        if (selectedValue === out.id) optExt.selected = true;
+        selectEl.appendChild(optExt);
+
+        const optBoth = document.createElement('option');
+        optBoth.value = `BOTH:${out.id}`;
+        optBoth.textContent = `DUAL: Synth + ${out.name}`;
+        if (selectedValue === `BOTH:${out.id}`) optBoth.selected = true;
+        selectEl.appendChild(optBoth);
       });
+    }
 
-      // Load Patch from Dropdown
-      document.getElementById('patch-preset-select').addEventListener('change', (e) => {
-        const name = e.target.value;
-        if (name && state.savedPatches[name]) {
-          applyPatchData(state.savedPatches[name], name);
+    function refreshTargetDropdowns() {
+      document.querySelectorAll('select[data-row-target]').forEach(sel => {
+        const r = parseInt(sel.dataset.rowTarget, 10);
+        const track = state.tracks[r];
+        populateTargetOptions(sel, track.targetPortId, track.theme.internalVoice);
+      });
+    }
+
+    function animateVirtualPadPress(row, col, isDown) {
+      const pad = document.getElementById(`vpad-${row}-${col}`);
+      if (!pad) return;
+      if (isDown) pad.classList.add('pad-pressed');
+      else pad.classList.remove('pad-pressed');
+    }
+
+    function animateActivePadHits(stepHitRows) {
+      Object.keys(stepHitRows).forEach(rStr => {
+        const r = parseInt(rStr, 10);
+        const c = state.tracks[r].activeClip;
+        if (c !== null) {
+          const pad = document.getElementById(`vpad-${r}-${c}`);
+          if (pad) {
+            pad.classList.add('pad-hit');
+            setTimeout(() => pad.classList.remove('pad-hit'), 95);
+          }
+        }
+      });
+    }
+
+    /**
+     * ==========================================================================
+     * 10. 16-STEP CLIP PATTERN EDITOR & MUTATION TOOLS
+     * ==========================================================================
+     */
+    function selectClipForInspection(row, col) {
+      state.selectedRow = row;
+      state.selectedClip = col;
+      const track = state.tracks[row];
+      const clip = state.clips[row][col];
+
+      document.getElementById('editorClipBadge').textContent = `${track.name} • CLIP ${col + 1}`;
+      document.getElementById('editorClipBadge').style.color = track.theme.hex;
+      document.getElementById('editorOctaveSelect').value = String(clip.octaveShift);
+      document.getElementById('editorGateSelect').value = String(clip.gate);
+
+      renderMatrixUI();
+      renderStepEditor();
+    }
+
+    function renderStepEditor() {
+      const grid = document.getElementById('stepEditorGrid');
+      grid.innerHTML = '';
+
+      const track = state.tracks[state.selectedRow];
+      const clip = state.clips[state.selectedRow][state.selectedClip];
+
+      // Build selectable note choices for this row's musical register
+      const baseNotes = track.theme.internalVoice === 'kick' || track.theme.internalVoice === 'snare'
+        ? [36, 38, 39, 42, 46, 49]
+        : [36, 39, 41, 43, 44, 46, 48, 49, 51, 53, 56, 58, 60, 61, 63, 65, 67, 68, 70, 72, 73, 75, 77, 79, 80, 82, 84, 87];
+
+      for (let s = 0; s < 16; s++) {
+        const step = clip.steps[s];
+        const isBeatStart = s % 4 === 0;
+        const isActive = step.note !== null;
+
+        const colEl = document.createElement('div');
+        colEl.id = `step-col-${s}`;
+        colEl.className = `flex flex-col items-center gap-1 p-1.5 rounded-xl border-2 border-[#09030b] transition-transform ${
+          isBeatStart ? 'bg-[#26122f]' : 'bg-[#17091d]'
+        }`;
+
+        const stepNum = document.createElement('div');
+        stepNum.className = 'text-[10px] font-mono-tech font-bold text-[#b87aff]';
+        stepNum.textContent = String(s + 1).padStart(2, '0');
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.className = 'w-full h-9 rounded-lg border-2 border-[#09030b] font-mono-tech text-[11px] font-extrabold transition-all';
+        toggleBtn.style.backgroundColor = isActive ? track.theme.hex : '#120815';
+        toggleBtn.style.color = isActive ? '#09030b' : '#6c4d7a';
+        toggleBtn.textContent = isActive ? midiToNoteName(step.note) : 'OFF';
+        toggleBtn.onclick = () => {
+          toggleClipStep(state.selectedRow, state.selectedClip, s);
+          renderStepEditor();
+          renderMatrixUI();
+          refreshAllHardwareLeds();
+        };
+
+        const noteSelect = document.createElement('select');
+        noteSelect.className = 'w-full bg-[#120815] text-[#fff2f8] border border-[#09030b] rounded text-[10px] font-mono-tech py-0.5 text-center';
+        const restOpt = document.createElement('option');
+        restOpt.value = '';
+        restOpt.textContent = '---';
+        noteSelect.appendChild(restOpt);
+
+        baseNotes.forEach(n => {
+          const opt = document.createElement('option');
+          opt.value = n;
+          opt.textContent = midiToNoteName(n);
+          if (step.note === n) opt.selected = true;
+          noteSelect.appendChild(opt);
+        });
+
+        noteSelect.onchange = (e) => {
+          step.note = e.target.value === '' ? null : parseInt(e.target.value, 10);
+          renderStepEditor();
+          renderMatrixUI();
+          refreshAllHardwareLeds();
+        };
+
+        colEl.appendChild(stepNum);
+        colEl.appendChild(toggleBtn);
+        colEl.appendChild(noteSelect);
+        grid.appendChild(colEl);
+      }
+    }
+
+    function toggleClipStep(row, col, stepIdx) {
+      const track = state.tracks[row];
+      const clip = state.clips[row][col];
+      const step = clip.steps[stepIdx];
+      if (step.note !== null) {
+        step.note = null;
+      } else {
+        const defaultNotes = [41, 77, 65, 36, 38, 72, 68, 75];
+        step.note = defaultNotes[row];
+        step.vel = 110;
+      }
+    }
+
+    function highlightStepPlayhead(stepIdx) {
+      for (let s = 0; s < 16; s++) {
+        const el = document.getElementById(`step-col-${s}`);
+        if (!el) continue;
+        if (s === stepIdx && state.isPlaying) {
+          el.style.outline = '2.5px solid #4dffb8';
+        } else {
+          el.style.outline = 'none';
+        }
+      }
+    }
+
+    function randomizeCurrentClip() {
+      const row = state.selectedRow;
+      const col = state.selectedClip;
+      const track = state.tracks[row];
+      const clip = state.clips[row][col];
+
+      const fMinorPool = track.theme.internalVoice === 'kick'
+        ? [36]
+        : track.theme.internalVoice === 'snare'
+          ? [38, 42, 46]
+          : track.theme.internalVoice === 'acid'
+            ? [41, 44, 46, 48, 49, 53]
+            : [65, 68, 70, 72, 73, 75, 77, 80, 84];
+
+      const density = track.theme.internalVoice === 'pad' ? 0.25 : 0.55;
+
+      clip.steps.forEach((step, idx) => {
+        if (Math.random() < density) {
+          step.note = fMinorPool[Math.floor(Math.random() * fMinorPool.length)];
+          step.vel = idx % 4 === 0 ? 120 : 94;
+        } else {
+          step.note = null;
         }
       });
 
-      // Export JSON
-      document.getElementById('btn-export-json').addEventListener('click', () => {
-        const payload = {
-          synth: 'Modal COBALT8M',
-          exportedAt: new Date().toISOString(),
-          ccValues: state.ccValues
+      renderStepEditor();
+      renderMatrixUI();
+      refreshAllHardwareLeds();
+      updateToast(`Mutated ${track.name} Clip ${col + 1} with fresh Kawaii-Noir pattern!`);
+    }
+
+    /**
+     * ==========================================================================
+     * 11. TRANSPORT & UI EVENT WIRING
+     * ==========================================================================
+     */
+    function setBpm(newBpm) {
+      state.bpm = Math.max(60, Math.min(200, newBpm));
+      document.getElementById('bpmDisplay').textContent = state.bpm;
+      if (state.isPlaying && state.midiClockEnabled) {
+        startMidiClockPulse();
+      }
+    }
+
+    function cycleQuantization() {
+      const order = [4, 1, 0];
+      const next = order[(order.indexOf(state.quantizeBars) + 1) % order.length];
+      state.quantizeBars = next;
+      document.getElementById('quantizeSelect').value = String(next);
+      updateToast(`Launch Quantize: ${next === 4 ? '1 BAR' : next === 1 ? '1 BEAT' : 'INSTANT'}`);
+    }
+
+    function toggleViewMode() {
+      state.viewMode = state.viewMode === 'CLIPS' ? 'STEPS' : 'CLIPS';
+      document.getElementById('btnViewMode').textContent =
+        state.viewMode === 'CLIPS' ? 'MODE: 8×8 CLIP MATRIX' : 'MODE: LP STEP EDITOR';
+      updateToast(`Switched Launchpad MK3 Grid to ${state.viewMode === 'CLIPS' ? '8×8 Clip Launcher' : '16-Step Pattern Editor'}`);
+      refreshAllHardwareLeds();
+    }
+
+    function updatePlayButtonUI() {
+      const btn = document.getElementById('btnPlayToggle');
+      const icon = document.getElementById('playIcon');
+      const label = document.getElementById('playLabel');
+      if (state.isPlaying) {
+        btn.style.backgroundColor = '#ffe066';
+        icon.textContent = '❚❚';
+        label.textContent = 'PAUSE';
+      } else {
+        btn.style.backgroundColor = '#4dffb8';
+        icon.textContent = '▶';
+        label.textContent = 'PLAY';
+      }
+    }
+
+    function updateBeatLeds(activeBeat) {
+      for (let i = 0; i < 4; i++) {
+        const led = document.getElementById(`beatLed${i}`);
+        if (!led) continue;
+        if (i === activeBeat) {
+          led.style.backgroundColor = i === 0 ? '#ff4d94' : '#4dffb8';
+          led.style.boxShadow = `0 0 8px ${i === 0 ? '#ff4d94' : '#4dffb8'}`;
+        } else {
+          led.style.backgroundColor = '#32183d';
+          led.style.boxShadow = 'none';
+        }
+      }
+      const logoLed = document.getElementById('novationLogoLed');
+      if (logoLed) {
+        logoLed.style.transform = activeBeat === 0 ? 'scale(1.12)' : 'scale(1)';
+        logoLed.style.backgroundColor = activeBeat === 0 ? '#4dffb8' : '#ff4d94';
+      }
+    }
+
+    function updateToast(msg) {
+      document.getElementById('toastMessage').textContent = msg;
+    }
+
+    // Bind DOM Controls
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSceneHeaderAndTopButtons();
+      renderMatrixUI();
+      selectClipForInspection(0, 0);
+      initWebMidi();
+
+      document.getElementById('lpInSelect').onchange = (e) => {
+        if (!state.midiAccess) return;
+        const port = Array.from(state.midiAccess.inputs.values()).find(i => i.id === e.target.value) || null;
+        bindLpInput(port);
+        updateMidiStatusBadge();
+      };
+
+      document.getElementById('lpOutSelect').onchange = (e) => {
+        if (!state.midiAccess) return;
+        state.lpOutput = Array.from(state.midiAccess.outputs.values()).find(o => o.id === e.target.value) || null;
+        if (state.lpOutput) enterProgrammerMode();
+        updateMidiStatusBadge();
+      };
+
+      document.getElementById('btnProgrammerMode').onclick = enterProgrammerMode;
+      document.getElementById('btnRescanMidi').onclick = () => {
+        scanMidiPorts();
+        updateToast('Rescanned Web MIDI devices.');
+      };
+
+      document.getElementById('btnPlayToggle').onclick = togglePlayTransport;
+      document.getElementById('btnStopAll').onclick = stopAllSequences;
+      document.getElementById('btnBpmDown').onclick = () => setBpm(state.bpm - 1);
+      document.getElementById('btnBpmUp').onclick = () => setBpm(state.bpm + 1);
+
+      document.getElementById('quantizeSelect').onchange = (e) => {
+        state.quantizeBars = parseInt(e.target.value, 10);
+      };
+
+      document.getElementById('btnMidiClock').onclick = (e) => {
+        state.midiClockEnabled = !state.midiClockEnabled;
+        e.target.textContent = state.midiClockEnabled ? 'CLK: ON' : 'CLK: OFF';
+        e.target.style.backgroundColor = state.midiClockEnabled ? '#4dffb8' : '#32183d';
+        e.target.style.color = state.midiClockEnabled ? '#09030b' : '#e4c6f0';
+        if (state.isPlaying && state.midiClockEnabled) startMidiClockPulse();
+      };
+
+      document.getElementById('btnViewMode').onclick = toggleViewMode;
+      document.getElementById('btnChaosMutate').onclick = randomizeCurrentClip;
+      document.getElementById('btnRandomClip').onclick = randomizeCurrentClip;
+
+      document.getElementById('btnClearClip').onclick = () => {
+        const clip = state.clips[state.selectedRow][state.selectedClip];
+        clip.steps.forEach(s => { s.note = null; });
+        renderStepEditor();
+        renderMatrixUI();
+        refreshAllHardwareLeds();
+      };
+
+      document.getElementById('editorOctaveSelect').onchange = (e) => {
+        state.clips[state.selectedRow][state.selectedClip].octaveShift = parseInt(e.target.value, 10);
+      };
+
+      document.getElementById('editorGateSelect').onchange = (e) => {
+        state.clips[state.selectedRow][state.selectedClip].gate = parseFloat(e.target.value);
+      };
+
+      document.getElementById('btnExportJson').onclick = () => {
+        const exportData = {
+          bpm: state.bpm,
+          tracks: state.tracks.map(t => ({ name: t.name, channel: t.channel, targetPortId: t.targetPortId })),
+          clips: state.clips
         };
-        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `cobalt8m-patch-${Date.now()}.json`;
+        a.download = 'mizuno-mk3-session.json';
         a.click();
         URL.revokeObjectURL(url);
+        updateToast('Exported mizuno-mk3-session.json!');
+      };
+
+      // Keyboard Spacebar shortcut for Play/Pause
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'SELECT' && e.target.tagName !== 'INPUT') {
+          e.preventDefault();
+          togglePlayTransport();
+        }
       });
 
-      // Import JSON
-      document.getElementById('input-import-json').addEventListener('change', (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          try {
-            const parsed = JSON.parse(ev.target.result);
-            const map = parsed.ccValues || parsed;
-            applyPatchData(map, file.name);
-          } catch {
-            showToast('Invalid JSON patch file.', 'error');
-          }
-        };
-        reader.readAsText(file);
-        e.target.value = '';
+      // Cleanly return Launchpad Mini MK3 to Live Mode on page close
+      window.addEventListener('beforeunload', () => {
+        sendAllNotesOffEverywhere();
+        sendLpSysEx(LP_EXIT_PROG);
       });
-
-      // Arp & Sequencer Quick Trigger Buttons
-      document.getElementById('btn-arp-toggle').addEventListener('click', () => {
-        const next = (state.ccValues[58] ?? 0) > 63 ? 0 : 127;
-        sendCC(58, next, true);
-      });
-
-      document.querySelectorAll('.seq-trigger-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cc = parseInt(btn.getAttribute('data-cc'), 10);
-          const next = (state.ccValues[cc] ?? 0) > 63 ? 0 : 127;
-          sendCC(cc, next, true);
-        });
-      });
-
-      // System CC Buttons (Omni On/Off, Reset CCs, All Sound Off)
-      document.querySelectorAll('.sys-cc-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const cc = parseInt(btn.getAttribute('data-sys-cc'), 10);
-          sendCC(cc, 0, false);
-          showToast(`Sent System CC ${cc}`, 'info');
-        });
-      });
-    }
-
-    // Boot Application
-    window.addEventListener('DOMContentLoaded', () => {
-      buildAllControls();
-      initJoystick();
-      initMiniKeyboard();
-      loadSavedPatchesFromStorage();
-      bindEvents();
-      initWebMIDI();
     });
   </script>
 </body>
