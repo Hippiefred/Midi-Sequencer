@@ -1,48 +1,65 @@
-# Modal COBALT8 / COBALT8M Web MIDI Editor (5-Pin DIN)
+# MIZUNO // MK3 — Pop-Surrealist Web MIDI Sequence Launcher & Controller
 
-A lightweight, single-file browser-based MIDI controller and sound design editor for the **Modal COBALT8** and **COBALT8M** synthesizers. Built with the Web MIDI API, it allows real-time parameter editing over a standard **5-pin MIDI DIN** connection without needing to install official desktop software.
+> **Pastel-goth candy-horror meets tactile grid sequencing.** A zero-dependency, single-file Web MIDI sequence launcher and step editor engineered specifically for the **Novation Launchpad Mini MK3**, styled after the psychedelic pop-surrealism of ** Mizuno**.
 
+---
 
-## Demo
+## ✨ Features
 
-- https://youtu.be/5uFwRjXqOA4
+- ** Mizuno-Inspired Visual Interface**
+  - High-contrast **ink outlines (`#19091C`)**, candy-pastel gradients, halftone dot textures, dripping gloss header accents, and bespoke SVG pop-surrealist mascot art.
+  - Responsive 8×8 tactile pad matrix that mirrors your hardware controller in real time.
 
-## Features
-- **Zero-Install Single-File App:** Runs directly in the browser (`index.html`) with no build tools or external dependencies.
-- **5-Pin MIDI DIN Workflow:** Designed to communicate through any class-compliant USB-to-MIDI DIN interface.
-- **Comprehensive CC Control:** Covers Oscillators, Algorithms, Filter, Envelopes (FEG/AEG/MEG), LFOs 1–3, FX, Arpeggiator/Sequencer controls, and the 8-slot Modulation Matrix.
-- **Secondary & Shift Parameters:** Direct access to CC-mapped Shift functions (LFO MIDI Sync/Modes, Delay Sync, Filter/EG types, Seq/Arp toggles).
+- **🎛️ Full Bi-Directional Novation Launchpad Mini MK3 Integration**
+  - Automatically detects and connects to `LPMiniMK3 MIDI` / `LPMiniMK3 DAW` ports via the **Web MIDI API**.
+  - Sends the official MK3 **Programmer Mode SysEx handshake** (`F0 00 20 29 02 0D 0E 01 F7`) on connection.
+  - **Full Hardware RGB LED Feedback** via SysEx (`F0 00 20 29 02 0D 03 ... F7`), including:
+    - Dimmed palette colors for armed/idle clips
+    - Bright saturated colors for playing sequences
+    - Native hardware flashing (`type 0x01`) for bar-quantized queued clips
+    - Real-time white note-hit flashes synced to active sequence steps
+    - BPM-synced pulsing **Novation Logo LED** (`CC 99`)
 
-## Requirements & Browser Compatibility
-- **Hardware:**
-  - Modal COBALT8 or COBALT8M
-  - Class-compliant USB-to-5-Pin-DIN MIDI interface (or audio interface with 5-pin MIDI ports)
-  - Standard 5-pin MIDI DIN cable
-- **Supported Browsers:**
-  - **Desktop (Windows, macOS, Linux, ChromeOS):** Google Chrome, Microsoft Edge, Brave, Opera
-  - **Mobile:** Chrome on Android (via USB OTG adapter)
-  - *Note: iOS and iPadOS browsers do not natively support the Web MIDI API.*
+- **🎹 Per-Row Independent MIDI Routing & Channels**
+  - Each of the **8 track rows** (`01. Acid Drool` through `08. Sugar Choir`) features its own:
+    - **MIDI Output Target** selector (route individual rows to different hardware synths, USB-MIDI interfaces, IAC/virtual buses, or the built-in synth)
+    - **MIDI Channel (`CH 1–16`)** selector
+    - **Routing Mode**: `EXT MIDI`, `INTERNAL` (Web Audio), or `DUAL` (layered hardware + internal synth)
+    - Dedicated **Mute (`M`)** and **Stop (`■`)** controls
 
-## Setup & Usage
+- **🔄 Dual Grid Modes (Clip Matrix ↔ 16-Step Sequencer)**
+  - **Clip Matrix Mode (`8×8`)**: Launch up to 8 pattern variations per synth track with bar-quantized switching (`1 Bar` or `Immediate`).
+  - **16-Step Editor Mode**: Edit any selected track's 16-step pattern directly on the top two rows (`1–8` and `9–16`) of the Launchpad or web grid while watching the live playhead sweep across the pads.
 
-### 1. Host or Serve Over HTTPS / Localhost
-Browsers block the Web MIDI API if you open `index.html` directly as a local file (`file://`). Use one of the following methods:
-- **GitHub Pages (Recommended):**
-  1. Go to your repository's **Settings → Pages**.
-  2. Under **Build and deployment**, select the `main` branch and click **Save**.
-  3. Open the generated `https://<your-username>.github.io/<repo-name>/` URL in Chrome.
-- **Local Development Server:**
-  Run a quick local server in the project folder (e.g., `python3 -m http.server 8000` or VS Code Live Server) and open `http://localhost:8000`.
+- **🔊 Built-in Multi-Timbral "Sugar-Synth" Engine**
+  - Zero-setup Web Audio API synthesizer with 8 distinct voice presets (`Acid Saw`, `Bubble Bass`, `Candy Bell`, `Velvet Pad`, `Sugar Kick`, `Glitch Snare`, `Kawaii Hat`, `Choir Vox`) so you can jam immediately without external gear.
 
-### 2. Hardware & Synth Configuration
-1. Connect your USB-to-MIDI interface's **MIDI Out** to the COBALT8M's **MIDI In** (5-pin DIN).
-2. On the COBALT8M, verify your MIDI settings under **Settings → MIDI**:
-   - **Channel:** Match the channel selected in the web app (or enable **Omni**).
-   - **DIN In:** Ensure CC messages are not filtered out.
-3. Open the web app, allow **MIDI devices** when prompted by Chrome, and select your MIDI interface from the output dropdown.
+---
 
-## Firmware Updates Note
-This editor uses standard MIDI CC messages for sound design and performance control. **Firmware updates** for the COBALT8/8M still require a direct USB connection and the official **MODALapp**.
+## 🛠️ Hardware Mapping (Launchpad Mini MK3)
 
-## License
-MIT License — feel free to fork, modify, and adapt for your own studio setup.
+| Control | MIDI Message | Function |
+| :--- | :--- | :--- |
+| **8×8 Main Pads** | `Note 11–88` | Launch clips (Matrix Mode) or toggle steps `1–16` (Step Edit Mode) |
+| **Up / Down** | `CC 91` / `CC 92` | Select active track row (`01–08`) |
+| **Left / Right** | `CC 93` / `CC 94` | Select active clip slot (`1–8`) |
+| **Session** | `CC 95` | Toggle **Clip Matrix Mode** vs. **16-Step Editor Mode** |
+| **Drums** | `CC 96` | Toggle **Bar Quantize (`1 BAR`)** vs. **Immediate (`IMM`)** launch |
+| **Keys** | `CC 97` | **Play / Stop** global transport |
+| **User** | `CC 98` | **MIDI Panic** (All Notes Off across all ports & channels) |
+| **Right Scene Buttons** | `CC 89, 79 ... 19` | Stop active clip on the corresponding row (`01–08`) |
+| **Novation Logo** | `CC 99` | Quarter-note beat pulse indicator |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+- A Chromium-based browser with **Web MIDI API** support (**Google Chrome**, **Microsoft Edge**, **Brave**, or **Opera**). *(Note: Safari and Firefox require extensions or flags for Web MIDI).*
+- *(Optional)* A **Novation Launchpad Mini MK3** connected via USB, plus any external hardware or virtual MIDI synthesizers.
+
+### Quick Start
+1. **Clone or download** the repository:
+   ```bash
+   git clone [https://github.com/your-username/mizuno-mk3-sequencer.git](https://github.com/your-username/mizuno-mk3-sequencer.git)
+   cd mizuno-mk3-sequencer
