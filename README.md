@@ -3,6 +3,11 @@
 > **Pastel-goth candy-horror meets tactile grid sequencing.** A zero-dependency, single-file Web MIDI sequence launcher and step editor engineered specifically for the **Novation Launchpad Mini MK3**, styled after the psychedelic pop-surrealism of ** Mizuno**.
 
 ---
+##Demo
+
+https://youtu.be/jKZNBY3Yhlw
+
+——-
 
 ## ✨ Features
 
